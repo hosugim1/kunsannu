@@ -288,7 +288,7 @@ function renderMeal() {
   const now = kstNow(), slot = now.minutes < 580 ? 'breakfast' : now.minutes < 810 ? 'lunch' : 'dinner';
   if (lastSlot !== slot || lastDate !== now.date) { manual = null; lastSlot = slot; lastDate = now.date; } // 시간대가 바뀌면 다시 기본 식당
   const id = manual || 'staff', venue = meals[id], menu = venue.menu[slot] || NONE;
-  $('#meal-label').textContent = `${now.label} · ${venue.name} · ${SLOT[slot]}`;
+  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name} · ${SLOT[slot]} · 예시`;
   $('#meal-main').textContent = menu[0];
   $('#meal-side').textContent = menu[1];
   $$('[data-dining]').forEach(b => { const on = b.dataset.dining === id; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
@@ -361,9 +361,23 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-detail]')) show('학생정보', byId('student').body);
   const go = e.target.closest('[data-scroll]');
   if (!go) return;
-  if (go.dataset.scroll === 'top') scrollTo({ top: 0, behavior: 'smooth' });
-  else document.getElementById(go.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+  if (go.dataset.scroll === 'top') pager.scrollTo({ left: 0, behavior: 'smooth' }); // 홈: 서비스를 첫 페이지로
 });
+
+/* ---------- 하단 메뉴: MY · 즐겨찾기 ---------- */
+$('#nav-my').onclick = () => show($('.profile h1').textContent, $('.profile p').textContent + '\n\n과제용 예시 정보입니다.');
+$('#nav-fav').onclick = () => {
+  show('즐겨찾기');
+  $('#favorite').hidden = $('#go-service').hidden = true;
+  const box = $('#quick-rich'), services = favs.map(byId).filter(Boolean);
+  if (!services.length && !portal.favs.length) return box.append(h('p', { class: 'quick-empty' }, '아직 즐겨찾기가 없어요. 서비스를 길게 눌러 추가하거나, 통합정보 메뉴의 ☆를 눌러 보세요.'));
+  if (services.length) box.append(h('p', { class: 'quick-note' }, '서비스'), h('div', { class: 'quick-list' }, ...services.map(s => h('button', {
+    type: 'button', class: 'quick-item', onclick: () => { modal.close(); const b = $(`[data-service="${s.id}"]`); if (b) b.click(); else show(s.name, s.summary); }
+  }, h('strong', {}, s.name), h('small', {}, s.summary.split('\n')[0])))));
+  if (portal.favs.length) box.append(h('p', { class: 'quick-note' }, '통합정보 메뉴'), h('div', { class: 'quick-list' }, ...portal.favs.map(name => h('button', {
+    type: 'button', class: 'quick-item', onclick: () => { modal.close(); portal.open('favorites'); }
+  }, h('strong', {}, name), h('small', {}, portalMenus.find(g => g.items.includes(name))?.name || '')))));
+};
 
 $('#lessons').replaceChildren(...lessons.map(([time, name, room]) => h('div', { class: 'lesson' },
   h('span', { class: 'time' }, time), h('div', {}, h('strong', {}, name), h('small', {}, room)))));
