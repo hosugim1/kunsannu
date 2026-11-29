@@ -89,7 +89,7 @@ function quick(id) {
   selected = byId(id);
   $('#favorite').textContent = favs.includes(id) ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기 추가';
   const info = QUICK.includes(id), build = window.quickInfo?.[id];
-  show(info ? `${selected.name} · 빠른 정보` : selected.name, info && !build ? selected.summary + '\n\n과제용 예시 정보입니다.' : '', true);
+  show(info ? `${selected.name} · 빠른 정보` : selected.name, info && !build ? selected.summary : '', true);
   $('#go-service').hidden = !info;
   if (build) build($('#quick-rich'));
 }
@@ -101,7 +101,7 @@ $('#favorite').onclick = () => {
   $('#favorite').textContent = favs.includes(id) ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기 추가';
   toast(saved ? '즐겨찾기를 변경했어요. 별표 아이콘으로 바로 이용하세요.' : '변경했어요. 이 브라우저에서는 저장이 제한돼요.');
 };
-$('#go-service').onclick = () => show(selected.name, selected.body + '\n\n실제 시스템과 연결되지 않은 예시 화면입니다.');
+$('#go-service').onclick = () => show(selected.name, selected.body);
 
 let press = null, suppress = 0; // suppress: 길게 누르기·드래그 직후 클릭 무시
 const cancelPress = () => { if (press) { clearTimeout(press.timer); press.button.classList.remove('pressing'); press = null; } };
@@ -194,7 +194,7 @@ function portalRow({ name, category }) {
         portal.recent = [name, ...portal.recent.filter(x => x !== name)].slice(0, 12);
         store.set(PRECENT, portal.recent);
         const cat = category || flatMenus.find(x => x.name === name).category;
-        show(name, `${cat} · 통합정보시스템\n\n과제용 예시 화면입니다. 실제 학사 조회·신청은 학교 공식 통합정보시스템에서 진행해 주세요.`);
+        show(name, `${cat} · 통합정보시스템\n\n실제 학사 조회·신청은 학교 공식 통합정보시스템에서 진행해 주세요.`);
         $('#favorite').hidden = $('#go-service').hidden = true;
         $('#quick-rich').append(h('a', { class: 'quick-more', href: 'https://portal.kunsan.ac.kr/', target: '_blank', rel: 'noopener noreferrer' }, '공식 통합정보시스템 열기 ↗'));
       }
@@ -288,7 +288,7 @@ function renderMeal() {
   const now = kstNow(), slot = now.minutes < 580 ? 'breakfast' : now.minutes < 810 ? 'lunch' : 'dinner';
   if (lastSlot !== slot || lastDate !== now.date) { manual = null; lastSlot = slot; lastDate = now.date; } // 시간대가 바뀌면 다시 기본 식당
   const id = manual || 'staff', venue = meals[id], menu = venue.menu[slot] || NONE;
-  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name} · ${SLOT[slot]} · 예시`;
+  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name} · ${SLOT[slot]}`;
   $('#meal-main').textContent = menu[0];
   $('#meal-side').textContent = menu[1];
   $$('[data-dining]').forEach(b => { const on = b.dataset.dining === id; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
@@ -356,16 +356,24 @@ sList.addEventListener('keydown', e => {
 });
 
 /* ---------- 그 밖의 버튼 ---------- */
-$('#message').onclick = () => show('알림 · 예시', '장학금 신청 안내\n수강신청 변경 안내\n실제 수신 메시지가 아닙니다.');
+$('#message').onclick = () => show('알림', '장학금 신청 안내\n수강신청 변경 안내\n실제 수신 메시지가 아닙니다.');
 document.addEventListener('click', e => {
   if (e.target.closest('[data-detail]')) show('학생정보', byId('student').body);
-  const go = e.target.closest('[data-scroll]');
-  if (!go) return;
-  if (go.dataset.scroll === 'top') pager.scrollTo({ left: 0, behavior: 'smooth' }); // 홈: 서비스를 첫 페이지로
 });
 
 /* ---------- 하단 메뉴: MY · 즐겨찾기 ---------- */
-$('#nav-my').onclick = () => show($('.profile h1').textContent, $('.profile p').textContent + '\n\n과제용 예시 정보입니다.');
+const screens = $('#screens');
+const goScreen = n => screens.scrollTo({ left: n * screens.clientWidth, behavior: 'smooth' });
+$('#nav-home').onclick = () => { goScreen(0); pager.scrollTo({ left: 0, behavior: 'smooth' }); }; // 홈: 서비스도 첫 페이지로
+$('#nav-my').onclick = () => goScreen(1); // MY: 옆 화면으로
+screens.addEventListener('scroll', () => {
+  const my = screens.scrollLeft > screens.clientWidth / 2;
+  $('#nav-home').classList.toggle('active', !my); $('#nav-my').classList.toggle('active', my);
+  $('#nav-home').toggleAttribute('aria-current', !my); $('#nav-my').toggleAttribute('aria-current', my);
+}, { passive: true });
+$('#my-settings').onclick = () => $('#settings-open').click();
+$('#my-message').onclick = () => $('#message').click();
+$('#my-fav').onclick = () => $('#nav-fav').click();
 $('#nav-fav').onclick = () => {
   show('즐겨찾기');
   $('#favorite').hidden = $('#go-service').hidden = true;
