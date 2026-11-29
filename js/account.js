@@ -13,8 +13,11 @@
     if (!name) { location.replace('index.html'); return; }
     document.querySelector('.profile h1').textContent = name + ' 님';
     document.querySelector('.avatar').textContent = name.slice(0, 2);
-    document.getElementById('logout').addEventListener('click', async event => {
+    document.getElementById('my-avatar').textContent = name.slice(0, 2);
+    document.getElementById('my-name').textContent = name + ' 님';
+    document.getElementById('my-id').textContent = name;
+    document.querySelectorAll('.logout').forEach(link => link.addEventListener('click', async event => {
         try { sessionStorage.removeItem('campus-user-id'); } catch (e) {}
         if (real) { event.preventDefault(); await auth.client.auth.signOut(); location.href = 'index.html'; }
-    });
+    }));
 })();
