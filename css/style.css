@@ -85,6 +85,7 @@ main { display: flex; flex-direction: column; padding: .4rem .5rem; }
 .note.is-live { color: #0a7a3d; }
 
 /* ---------- 서비스 목록 ---------- */
+#services-section { padding-inline: .75rem; }
 #settings-open, .more-link { padding: .25rem .6rem; border: 0; border-radius: .5rem; font-size: .6875rem; font-weight: 700; color: var(--brand); }
 #settings-open { background: var(--sky); }
 .more-link { background: none; padding-right: 0; white-space: nowrap; }
