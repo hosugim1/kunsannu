@@ -279,11 +279,11 @@ $('#portal-search').addEventListener('input', renderPortal);
 
 /* ---------- 오늘의 식단 (기본: 교직원) ---------- */
 const SLOT = { breakfast: '아침', lunch: '점심', dinner: '저녁' };
-let manual = null, lastSlot, lastDate, expanded = false;
+let manual = null, lastSlot, lastDate;
 $('#meal-tabs').replaceChildren(...Object.entries(meals).map(([id, v]) => h('button', {
   type: 'button', 'data-dining': id, onclick: () => { manual = id; renderMeal(); }
 }, v.name)));
-const NONE = ['현재 시간대 미운영', '전체 보기에서 하루 식단을 확인하세요.'];
+const NONE = ['현재 시간대 미운영', '전체 식단 보기에서 확인하세요.'];
 function renderMeal() {
   const now = kstNow(), slot = now.minutes < 580 ? 'breakfast' : now.minutes < 810 ? 'lunch' : 'dinner';
   if (lastSlot !== slot || lastDate !== now.date) { manual = null; lastSlot = slot; lastDate = now.date; } // 시간대가 바뀌면 다시 기본 식당
@@ -291,17 +291,14 @@ function renderMeal() {
   $('#meal-label').textContent = `${now.label} · ${venue.name} · ${SLOT[slot]}`;
   $('#meal-main').textContent = menu[0];
   $('#meal-side').textContent = menu[1];
-  $('#meal-auto').textContent = manual ? '기본으로' : '기본 표시 중';
-  $('#meal-auto').setAttribute('aria-pressed', !manual);
   $$('[data-dining]').forEach(b => { const on = b.dataset.dining === id; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
-  $('#daily-meals').hidden = !expanded;
-  $('#food-detail').textContent = expanded ? '접기' : '전체 보기';
-  $('#food-detail').setAttribute('aria-expanded', expanded);
-  $('#daily-meals').replaceChildren(...(expanded ? [h('h3', {}, venue.name + ' 하루 식단'),
-    ...Object.entries(SLOT).map(([key, name]) => { const m = venue.menu[key]; return h('div', { class: 'daily-meal' }, h('strong', {}, name), ...(m ? m.map(t => h('p', {}, t)) : [h('p', { class: 'none' }, '미운영')])); })] : []));
 }
-$('#meal-auto').onclick = () => { manual = null; renderMeal(); };
-$('#food-detail').onclick = () => { expanded = !expanded; renderMeal(); };
+// 선택한 식당의 학교 공식 주간 식단표를 새 탭으로 엽니다.
+$('#food-detail').onclick = () => {
+  const venue = meals[manual || 'staff'];
+  open(venue.link, '_blank', 'noopener,noreferrer');
+  toast(`${venue.name} 주간 식단표를 학교 홈페이지에서 열었습니다.`);
+};
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderMeal(); });
 
 /* ---------- 서비스 설정 (표시 · 순서) ---------- */
