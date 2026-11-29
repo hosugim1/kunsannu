@@ -13,7 +13,7 @@ const services = [
   ['news', '군산대 신문', '▥', '교내 소식·대학 신문 확인', 'https://press.kunsan.ac.kr/']
 ].map(([id, name, icon, summary, link]) => ({
   id, name, icon, summary, link,
-  body: name + ' 서비스의 과제용 예시 화면입니다. 실제 서비스와 연동되지 않습니다.'
+  body: name + ' 서비스 화면입니다. 실제 서비스와 연동되지 않습니다.'
 }));
 
 // [분야, 아이콘, 세부 메뉴(|로 구분)]

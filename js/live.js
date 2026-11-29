@@ -70,7 +70,7 @@
         return h('div', { class: 'quick-item' }, h('div', {}, h('strong', {}, t.title), h('small', {}, t.course)),
           h('span', { class: 'dday-badge' + (left < 2 * 864e5 ? ' urgent' : '') }, label));
       })));
-      note(box, '예시 데이터예요. 실제 eclass 과제는 로그인이 필요해 연동하지 않았어요.', 'quick-foot');
+      note(box, '실제 eclass 과제는 로그인이 필요해 연동하지 않았어요.', 'quick-foot');
     },
     news(box) {
       const news = state.news || { items: FALLBACK.news, label: `저장된 목록 · ${FALLBACK.asOf} 기준` };
