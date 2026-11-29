@@ -56,7 +56,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand small { display: block; font-size: .625rem; font-weight: 400; letter-spacing: .03em; color: #e1ecff; }
 .avatar { width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--brand); font-size: .75rem; font-weight: 800; }
 .logout { padding: .4rem .6rem; border: 1px solid #ffffff80; border-radius: .5rem; font-size: .6875rem; text-decoration: none; white-space: nowrap; }
-main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: .4rem .5rem; }
+.screens { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.screens::-webkit-scrollbar { display: none; }
+main, .my-page { flex: 0 0 100%; min-width: 0; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+main { display: flex; flex-direction: column; padding: .4rem .5rem; }
+.my-page { display: flex; flex-direction: column; gap: .6rem; padding: .8rem .75rem; overflow-y: auto; }
+.my-head { display: flex; align-items: center; gap: .75rem; padding: .9rem; border-radius: .9rem; background: linear-gradient(110deg, #174aab, #123575); color: #fff; }
+.my-avatar { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: var(--brand); font-weight: 800; }
+.my-head h2 { margin: 0; font-size: 1.125rem; }
+.my-head p { margin: .1rem 0 0; font-size: .6875rem; color: #d8e6ff; }
+.my-info { margin: 0; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); }
+.my-info div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; font-size: .75rem; }
+.my-info div + div { border-top: 1px solid var(--line); }
+.my-info dt { color: var(--gray); }
+.my-info dd { margin: 0; font-weight: 700; text-align: right; }
+.my-menu { display: grid; gap: .4rem; }
+.my-menu button, .my-menu .logout { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); color: var(--ink); font-size: .8125rem; text-align: left; text-decoration: none; }
+.my-menu .logout { color: #b3261e; }
 .profile { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 .25rem .4rem; }
 .profile-tag { color: var(--brand); font-size: .625rem; font-weight: 800; letter-spacing: .06em; }
 .profile h1 { margin: .1rem 0; font-size: 1rem; }
@@ -120,6 +136,7 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: .
 .lesson.is-next strong::after { content: '다음 수업'; margin-left: .4rem; padding: .1rem .45rem; border-radius: 99px; background: var(--gold); color: var(--navy); font-size: .5625rem; }
 .bottom { position: sticky; bottom: 0; z-index: 10; display: flex; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .bottom button { flex: 1; min-height: 2.9rem; border: 0; background: none; color: var(--gray); font-size: .6875rem; }
+.bottom button.active { color: var(--brand); font-weight: 800; }
 
 /* ---------- (모)통합정보 메뉴 ---------- */
 .portal { --ph: 3.9rem; position: fixed; inset: 0; z-index: 60; overflow-y: auto; max-width: 30rem; margin: 0 auto; padding-bottom: 5rem; background: #f3f7ff; }
