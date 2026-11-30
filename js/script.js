@@ -176,7 +176,7 @@ function renderMeal() {
   $('#meal-side').textContent = menu[1];
   const ex = venue.extra && venue.extra.menu[slot], exBox = $('#meal-extra'); // 같은 탭에 함께 보여 줄 식단
   exBox.hidden = !ex;
-  if (ex) exBox.replaceChildren(h('span', { class: 'food-tag' }, venue.extra.name), h('strong', {}, ex[0]), h('p', {}, ex[1]));
+  if (ex) exBox.replaceChildren(h('span', { class: 'food-tag' }, venue.extra.names[slot]), h('strong', {}, ex[0]), h('p', {}, ex[1]));
   $$('[data-dining]').forEach(b => { const on = b.dataset.dining === id; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
 }
 // 선택한 식당의 학교 공식 주간 식단표를 새 탭으로 엽니다.

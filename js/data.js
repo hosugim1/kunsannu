@@ -25,7 +25,7 @@ const meals = {
     lunch: ['잡곡밥 · 소고기뭇국', '생선구이 · 나물무침'],
     dinner: ['쌀밥 · 된장찌개', '닭볶음 · 깍두기'] },
     // 학생회관 탭 하나에 교직원 식단과 천원 밥상 · 학생 일품을 함께 보여 줍니다.
-    extra: { name: '천원 밥상 & 학생 일품', menu: {
+    extra: { names: { breakfast: '천원의 아침밥', lunch: '학생 일품' }, menu: { // 시간대별로 이름이 바뀝니다
       breakfast: ['쌀밥 · 콩나물국', '달걀찜 · 배추김치'],
       lunch: ['돈가스 · 쌀밥', '양배추샐러드 · 장국'] } } },
   dorm: { name: '학생생활관', link: DORM_MEAL, menu: {
