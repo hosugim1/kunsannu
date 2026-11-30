@@ -49,7 +49,9 @@
         if (!res.ok) throw new Error(res.status);
         const data = await res.json();
         if (!Array.isArray(data.items) || !data.items.length) throw new Error('empty');
-        const at = new Date(data.fetchedAt).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace('-', '.');
+        const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+          .formatToParts(new Date(data.fetchedAt)).map(x => [x.type, x.value]));
+        const at = `${t.month}.${t.day} ${t.hour}:${t.minute}`; // 예: 11.30 23:00
         state[name] = { items: data.items, label: path.startsWith('/') ? `실시간 · ${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
         return;
       } catch { /* 다음 경로 */ }
