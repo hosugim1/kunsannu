@@ -45,6 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #login-error { min-height: 1.25rem; color: #c0341d; font-size: .8125rem; }
 #login-error[data-ok] { color: #117454; }
 .login-sub { height: 3rem; border: 1px solid var(--brand); border-radius: .8rem; background: var(--surface); color: var(--brand); font-weight: 700; }
+.login-sub { display: grid; place-items: center; text-decoration: none; font-size: .875rem; }
 .login-submit { height: 3rem; border: 0; border-radius: .8rem; background: var(--brand); color: #fff; font-weight: 700; }
 .login-bottom { text-align: center; color: var(--gray); font-size: .625rem; letter-spacing: .08em; }
 
