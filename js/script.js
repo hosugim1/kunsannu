@@ -1,18 +1,5 @@
-// 화면 동작: 서비스 목록 · 빠른 정보 · 통합정보 메뉴 · 식단 · 서비스 설정
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-// 요소 만들기: h('button', {class:'x', onclick: fn}, '글자')
-const h = (tag, attrs, ...kids) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) k in e ? e[k] = v : e.setAttribute(k, v);
-  e.append(...kids);
-  return e;
-};
-const store = {
-  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
-};
-const arr = v => (Array.isArray(v) ? v : []);
+// 화면 동작: 서비스 목록 · 빠른 정보 · 식단 · 서비스 설정 (통합정보 메뉴는 portal.html / portal.js)
+const portalFavs = () => arr(store.get('ksnu-portal-favorites', [])); // portal.html에서 즐겨찾기한 메뉴 이름
 let toastTimer;
 const toast = text => {
   $('#status').textContent = text;
@@ -101,7 +88,10 @@ $('#favorite').onclick = () => {
   $('#favorite').textContent = favs.includes(id) ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기 추가';
   toast(saved ? '즐겨찾기를 변경했어요. 별표 아이콘으로 바로 이용하세요.' : '변경했어요. 이 브라우저에서는 저장이 제한돼요.');
 };
-$('#go-service').onclick = () => show(selected.name, selected.body);
+$('#go-service').onclick = () => {
+  if (selected.link) { open(selected.link, '_blank', 'noopener,noreferrer'); toast(`${selected.name} 공식 페이지를 새 탭에서 열었습니다.`); }
+  else show(selected.name, selected.body);
+};
 
 let press = null, suppress = 0; // suppress: 길게 누르기·드래그 직후 클릭 무시
 const cancelPress = () => { if (press) { clearTimeout(press.timer); press.button.classList.remove('pressing'); press = null; } };
@@ -132,7 +122,7 @@ pager.addEventListener('click', e => {
   if (!button) return;
   if (Date.now() < suppress) return e.preventDefault();
   const s = byId(button.dataset.service);
-  if (s.id === 'portal') return portal.open();
+  if (s.id === 'portal') { location.href = 'portal.html'; return; }
   if (s.link) { open(s.link, '_blank', 'noopener,noreferrer'); toast(`${s.name} 공식 페이지를 새 탭에서 열었습니다.`); }
   else show(s.name, s.summary + '\n\n해당 서비스의 공식 접속 주소는 별도 확인이 필요합니다. 국립군산대학교 공식 홈페이지에서 이용해 주세요.');
 });
@@ -169,113 +159,6 @@ const endPointer = e => {
 };
 document.addEventListener('pointerup', endPointer);
 document.addEventListener('pointercancel', endPointer);
-
-/* ---------- (모)통합정보 메뉴: 모든 분야·메뉴를 한 화면 흐름에서 보기 ---------- */
-const PFAV = 'ksnu-portal-favorites', PRECENT = 'ksnu-portal-recent';
-const portal = {
-  tab: 'all', favs: arr(store.get(PFAV, [])), recent: arr(store.get(PRECENT, [])),
-  open(tab) {
-    if (tab) this.tab = tab;
-    $('#portal-search').value = '';
-    $('#portal').hidden = false; $('#portal').scrollTop = 0;
-    renderPortal(); $('#portal-back').focus();
-  },
-  close() { $('#portal').hidden = true; $('[data-service="portal"]')?.focus(); }
-};
-const flatMenus = portalMenus.flatMap(c => c.items.map(name => ({ name, category: c.name })));
-const uniq = list => [...new Map(list.map(x => [x.name, x])).values()];
-const TABS = [['all', '전체 메뉴'], ['favorites', '☆ 즐겨찾기'], ['recent', '최근 사용']];
-const starText = on => (on ? '★' : '☆');
-
-function portalRow({ name, category }) {
-  return h('div', { class: 'portal-item' },
-    h('button', {
-      type: 'button', class: 'name', onclick: () => {
-        portal.recent = [name, ...portal.recent.filter(x => x !== name)].slice(0, 12);
-        store.set(PRECENT, portal.recent);
-        const cat = category || flatMenus.find(x => x.name === name).category;
-        show(name, `${cat} · 통합정보시스템\n\n실제 학사 조회·신청은 학교 공식 통합정보시스템에서 진행해 주세요.`);
-        $('#favorite').hidden = $('#go-service').hidden = true;
-        $('#quick-rich').append(h('a', { class: 'quick-more', href: 'https://portal.kunsan.ac.kr/', target: '_blank', rel: 'noopener noreferrer' }, '공식 통합정보시스템 열기 ↗'));
-      }
-    }, name, ...(category ? [h('small', {}, category)] : [])),
-    h('button', { type: 'button', class: 'star', 'data-name': name, onclick: () => toggleFavorite(name) }));
-}
-function paintStars() {
-  $$('.star').forEach(b => {
-    const on = portal.favs.includes(b.dataset.name);
-    b.textContent = starText(on);
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on);
-    b.setAttribute('aria-label', `${b.dataset.name} 즐겨찾기`);
-  });
-}
-function toggleFavorite(name) {
-  portal.favs = portal.favs.includes(name) ? portal.favs.filter(x => x !== name) : [...portal.favs, name];
-  store.set(PFAV, portal.favs);
-  if (portal.tab === 'favorites' && !$('#portal-search').value.trim()) return renderPortal(); // 목록에서 빠지므로 다시 그림
-  paintStars(); // 그 밖에는 별만 바꿔 펼침 상태와 스크롤 위치를 유지
-  $$('.star').find(b => b.dataset.name === name)?.focus();
-}
-function renderPortal() {
-  const { tab } = portal, q = $('#portal-search').value.trim().toLowerCase();
-  const grouped = tab === 'all' && !q;
-  $$('[data-portal-tab]').forEach(b => {
-    const on = b.dataset.portalTab === tab && !q;
-    b.classList.toggle('active', on);
-    if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on);
-  });
-  $('#portal-index').hidden = !grouped;
-  $('#portal-toggle').hidden = !grouped;
-  let summary, nodes;
-  if (grouped) {
-    summary = `${portalMenus.length}개 분야 · ${flatMenus.length}개 메뉴`;
-    nodes = portalMenus.map((c, i) => h('details', { class: 'group', id: `cat-${i}` },
-      h('summary', {}, h('span', { 'aria-hidden': 'true' }, c.icon), c.name, h('small', {}, c.items.length + '개')),
-      h('div', { class: 'items' }, ...c.items.map(name => portalRow({ name })))));
-  } else {
-    const rows = q ? uniq(flatMenus.filter(x => `${x.name} ${x.category}`.toLowerCase().includes(q)))
-      : tab === 'recent' ? portal.recent.map(n => flatMenus.find(x => x.name === n)).filter(Boolean)
-      : uniq(flatMenus.filter(x => portal.favs.includes(x.name)));
-    summary = q ? `"${$('#portal-search').value.trim()}" 검색 결과 ${rows.length}개` : `${{ favorites: '즐겨찾기', recent: '최근 사용' }[tab]} ${rows.length}개`;
-    nodes = rows.length ? [h('div', { class: 'items' }, ...rows.map(portalRow))]
-      : [h('p', { class: 'portal-empty' }, q ? '검색 결과가 없습니다.' : tab === 'recent' ? '아직 사용한 메뉴가 없습니다.' : '표시할 메뉴가 없습니다. 메뉴의 ☆를 눌러 즐겨찾기에 추가하세요.')];
-  }
-  $('#portal-summary').textContent = summary;
-  $('#portal-list').replaceChildren(...nodes);
-  syncToggle();
-  paintStars();
-}
-// 분야 바로가기: 누르면 해당 분야로 이동하고, 스크롤하면 현재 분야가 표시됩니다.
-$('#portal-index').replaceChildren(...portalMenus.map((c, i) => h('button', {
-  type: 'button', onclick: () => { const g = $(`#cat-${i}`); g.open = true; g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-}, h('span', { 'aria-hidden': 'true' }, c.icon), c.name)));
-$('#portal').addEventListener('scroll', () => {
-  const chips = $$('#portal-index button');
-  if ($('#portal-index').hidden || !chips.length) return;
-  const line = $('#portal-index').getBoundingClientRect().bottom + 40;
-  let now = 0;
-  portalMenus.forEach((_, i) => { if ($(`#cat-${i}`).getBoundingClientRect().top <= line) now = i; });
-  chips.forEach((b, i) => { b.classList.toggle('active', i === now); if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  const box = $('#portal-index'), on = chips[now];
-  box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.clientWidth) / 2 });
-}, { passive: true });
-const syncToggle = () => { $('#portal-toggle').textContent = $$('.group').some(g => g.open) ? '모두 접기' : '모두 펼치기'; };
-$('#portal-list').addEventListener('toggle', syncToggle, true); // 분야를 하나라도 펼치면 "모두 접기"로 바뀜
-$('#portal-toggle').onclick = () => {
-  const groups = $$('.group'), open = groups.some(g => g.open);
-  groups.forEach(g => { g.open = !open; });
-};
-$('#portal-tabs').replaceChildren(...TABS.map(([tab, label]) => h('button', {
-  type: 'button', class: 'tab', role: 'tab', 'data-portal-tab': tab, onclick: () => { portal.tab = tab; $('#portal-search').value = ''; renderPortal(); $('#portal').scrollTop = 0; }
-}, label)));
-$('#portal-bottom').replaceChildren(
-  h('button', { type: 'button', onclick: () => portal.close() }, h('span', { 'aria-hidden': 'true' }, '⌂'), '홈'),
-  ...[['▦', '전체 메뉴', 'all'], ['☆', '즐겨찾기', 'favorites'], ['↺', '최근 사용', 'recent']].map(([icon, label, tab]) => h('button', {
-    type: 'button', 'data-portal-tab': tab, onclick: () => { portal.tab = tab; $('#portal-search').value = ''; renderPortal(); $('#portal').scrollTop = 0; }
-  }, h('span', { 'aria-hidden': 'true' }, icon), label)));
-$('#portal-back').onclick = () => portal.close();
-$('#portal-search').addEventListener('input', renderPortal);
 
 /* ---------- 오늘의 식단 (기본: 교직원) ---------- */
 const SLOT = { breakfast: '아침', lunch: '점심', dinner: '저녁' };
@@ -378,13 +261,13 @@ $('#nav-fav').onclick = () => {
   show('즐겨찾기');
   $('#favorite').hidden = $('#go-service').hidden = true;
   const box = $('#quick-rich'), services = favs.map(byId).filter(Boolean);
-  if (!services.length && !portal.favs.length) return box.append(h('p', { class: 'quick-empty' }, '아직 즐겨찾기가 없어요. 서비스를 길게 눌러 추가하거나, 통합정보 메뉴의 ☆를 눌러 보세요.'));
+  if (!services.length && !portalFavs().length) return box.append(h('p', { class: 'quick-empty' }, '아직 즐겨찾기가 없어요. 서비스를 길게 눌러 추가하거나, 통합정보 메뉴의 ☆를 눌러 보세요.'));
   if (services.length) box.append(h('p', { class: 'quick-note' }, '서비스'), h('div', { class: 'quick-list' }, ...services.map(s => h('button', {
     type: 'button', class: 'quick-item', onclick: () => { modal.close(); const b = $(`[data-service="${s.id}"]`); if (b) b.click(); else show(s.name, s.summary); }
   }, h('strong', {}, s.name), h('small', {}, s.summary.split('\n')[0])))));
-  if (portal.favs.length) box.append(h('p', { class: 'quick-note' }, '통합정보 메뉴'), h('div', { class: 'quick-list' }, ...portal.favs.map(name => h('button', {
-    type: 'button', class: 'quick-item', onclick: () => { modal.close(); portal.open('favorites'); }
-  }, h('strong', {}, name), h('small', {}, portalMenus.find(g => g.items.includes(name))?.name || '')))));
+  if (portalFavs().length) box.append(h('p', { class: 'quick-note' }, '통합정보 메뉴'), h('div', { class: 'quick-list' }, ...portalFavs().map(name => h('button', {
+    type: 'button', class: 'quick-item', onclick: () => { location.href = 'portal.html?tab=favorites'; }
+  }, h('strong', {}, name), h('small', {}, '(모)통합정보')))));
 };
 
 $('#lessons').replaceChildren(...lessons.map(([time, name, room]) => h('div', { class: 'lesson' },
