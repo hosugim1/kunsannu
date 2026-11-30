@@ -61,7 +61,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .screens { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .screens::-webkit-scrollbar { display: none; }
 main, .my-page { flex: 0 0 100%; min-width: 0; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-main { display: flex; flex-direction: column; padding: .4rem .5rem; }
+main { display: flex; flex-direction: column; padding: .4rem .5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } /* 홈 화면은 위아래로 넘겨 본다 */
+main::-webkit-scrollbar { display: none; }
+main > * { flex: none; }
 .my-page { display: flex; flex-direction: column; gap: .6rem; padding: .8rem .75rem; overflow-y: auto; }
 .my-head { display: flex; align-items: center; gap: .75rem; padding: .9rem; border-radius: .9rem; background: linear-gradient(110deg, #174aab, #123575); color: #fff; }
 .my-avatar { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: var(--brand); font-weight: 800; }
@@ -107,10 +109,8 @@ main { display: flex; flex-direction: column; padding: .4rem .5rem; }
 .message-bar b { margin-left: .2rem; padding: .05rem .4rem; border-radius: 99px; background: var(--gold); }
 
 /* ---------- 정보 카드 ---------- */
-.cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: .4rem; }
-.card { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; padding: .5rem .55rem; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; }
-#food-section { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-#notice-list, #lessons { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } /* 칸이 모자라면 위아래로 밀어서 본다 */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: .5rem; } /* 한 줄에 카드 하나 */
+.card { display: flex; flex-direction: column; min-width: 0; padding: .7rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; }
 .notice { display: block; width: 100%; padding: .3rem 0; text-decoration: none; }
 .notice + .notice { border-top: 1px solid var(--line); }
 .notice strong { display: block; overflow: hidden; font-size: .75rem; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
