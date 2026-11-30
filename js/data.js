@@ -82,4 +82,4 @@ const meals = {
 };
 
 // [시작 시각, 과목, 강의실]
-const lessons = [];
+const lessons = [['09:00', '웹 프로그래밍', '공학관 301호']];
