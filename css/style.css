@@ -51,7 +51,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- 헤더 · 본문 틀 ---------- */
 .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; max-width: 30rem; margin: 0 auto; background: var(--bg); }
 .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: .5rem; padding: .55rem .9rem; background: var(--brand); color: #fff; box-shadow: 0 3px 12px #08235229; }
-.school-brand img { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; }
+.school-brand { flex: none; line-height: 0; }
+.school-brand img { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; object-fit: contain; }
 .brand { flex: 1; min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .brand a { text-decoration: none; }
 .brand small { display: block; font-size: .625rem; font-weight: 400; letter-spacing: .03em; color: #e1ecff; }

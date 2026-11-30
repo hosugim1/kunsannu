@@ -24,16 +24,20 @@
   const state = {};
   const clock = iso => new Date(iso).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
 
-  async function load(name, path) {
-    try {
-      const res = await fetch(path, { cache: 'no-store' });
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      if (!Array.isArray(data.items) || !data.items.length) throw new Error('empty');
-      state[name] = { items: data.items, label: `실시간 · ${clock(data.fetchedAt)} 기준`, live: true };
-    } catch {
-      state[name] = { items: FALLBACK[name], label: `저장된 목록 · ${FALLBACK.asOf} 기준` };
+  // 서버(/api)가 있으면 실시간, 없으면 GitHub Actions가 주기적으로 갱신하는 data/*.json, 그것도 없으면 저장된 목록
+  async function load(name, paths) {
+    for (const path of paths) {
+      try {
+        const res = await fetch(path, { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        if (!Array.isArray(data.items) || !data.items.length) throw new Error('empty');
+        const at = new Date(data.fetchedAt).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace('-', '.');
+        state[name] = { items: data.items, label: path.startsWith('/') ? `실시간 · ${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
+        return;
+      } catch { /* 다음 경로 */ }
     }
+    state[name] = { items: FALLBACK[name], label: `저장된 목록 · ${FALLBACK.asOf} 기준` };
   }
   function renderNotices() {
     const { items, label, live } = state.notices;
@@ -43,7 +47,7 @@
     $('#notice-status').classList.toggle('is-live', !!live);
   }
   async function refresh() {
-    await Promise.all([load('notices', '/api/notices'), load('news', '/api/news')]);
+    await Promise.all([load('notices', ['/api/notices', 'data/notices.json']), load('news', ['/api/news', 'data/news.json'])]);
     renderNotices();
   }
 
