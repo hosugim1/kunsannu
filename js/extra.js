@@ -1,5 +1,5 @@
-// 추가 편의 기능: 인사말, 학사일정 D-day, 다음 수업 표시
-// 다른 기능과 분리해 두어 이 파일을 빼도 기존 화면은 그대로 동작합니다.
+// 추가 편의 기능: 인사말, 오늘 날짜(실시간), 학사일정 D-day, 다음 수업 표시
+// 다른 기능과 분리해 두었기 때문에 이 파일을 빼도 기존 화면은 그대로 동작합니다.
 
 // 한국시간 기준 현재 날짜와 시각을 구합니다.
 function extraNow() {
@@ -35,6 +35,15 @@ function ddayText(start, end, now) {
     return '종료';
 }
 
+// 오늘 날짜 문구 (예: 11월 30일 (월) / 11월 30일 월요일)
+function todayText(now) {
+    const week = new Date(Date.UTC(now.year, now.month - 1, now.day)).getUTCDay();
+    return {
+        short: `${now.month}월 ${now.day}일 (${'일월화수목금토'[week]})`,
+        long: `${now.month}월 ${now.day}일 ${'일월화수목금토'[week]}요일`
+    };
+}
+
 // 아직 시작하지 않은 첫 수업의 순번을 찾습니다. 없으면 -1입니다.
 function nextLessonIndex(times, minutes) {
     return times.findIndex(text => {
@@ -56,6 +65,13 @@ function updateExtras() {
         badge.classList.toggle('is-ended', text === '종료');
     }
 
+    // 오늘 날짜: 한국시간 기준으로 1분마다 새로 계산합니다.
+    const today = todayText(now);
+    const calendarToday = document.getElementById('calendar-today');
+    if (calendarToday) calendarToday.textContent = '오늘 ' + today.short;
+    const scheduleToday = document.getElementById('schedule-today');
+    if (scheduleToday) scheduleToday.textContent = today.long;
+
     const lessons = [...document.querySelectorAll('#schedule-section .lesson')];
     const times = lessons.map(lesson => lesson.querySelector('.time').textContent.trim());
     const next = nextLessonIndex(times, now.minutes);
@@ -69,4 +85,4 @@ if (typeof document !== 'undefined') {
     updateExtras();
     setInterval(updateExtras, 60000);
 }
-if (typeof module !== 'undefined') module.exports = { greetingText, ddayText, nextLessonIndex };
+if (typeof module !== 'undefined') module.exports = { greetingText, ddayText, nextLessonIndex, todayText };
