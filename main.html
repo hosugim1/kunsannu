@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="국립군산대학교 통합정보시스템 모바일 시안">
+<meta name="description" content="국립군산대학교 통합정보시스템">
 <title>국립군산대학교 통합정보시스템</title>
 <link rel="stylesheet" href="css/style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,7 +20,7 @@
 <div class="app">
 <header class="site-header">
 <a class="school-brand" href="https://www.kunsan.ac.kr/" target="_blank" rel="noopener"><img src="img/kunsan-logo-round.png" alt="국립군산대학교 공식 홈페이지" width="40" height="40"></a>
-<p class="brand"><a href="https://www.kunsan.ac.kr/" target="_blank" rel="noopener">국립군산대학교</a><small>통합정보시스템 · 모바일</small></p>
+<p class="brand"><a href="https://www.kunsan.ac.kr/" target="_blank" rel="noopener">국립군산대학교</a><small>통합정보시스템</small></p>
 <button class="avatar" data-detail aria-label="내 정보 보기">김</button>
 <a class="logout" id="logout" href="index.html">로그아웃</a>
 </header>
@@ -42,8 +42,8 @@
 <div id="notice-list"></div>
 </section>
 <section class="card" id="calendar-section" aria-labelledby="h-calendar">
-<div class="title"><h2 id="h-calendar">학사일정</h2><span class="note" id="calendar-today"></span><span class="dday" id="calendar-dday" data-start="11-02" data-end="11-06"></span></div>
-<div class="calendar"><div class="day"><small>11월</small>02</div><div><strong>수강 상담 기간</strong><p>11.02 – 11.06 · 지도교수 상담</p></div></div>
+<div class="title"><h2 id="h-calendar">학사일정</h2><span class="note" id="calendar-today"></span></div>
+<div id="calendar-list"></div>
 </section>
 <section class="card" id="food-section" aria-labelledby="h-food">
 <div class="title"><h2 id="h-food">오늘의 식단</h2><button id="food-detail" type="button">전체 식단 보기 ↗</button></div>

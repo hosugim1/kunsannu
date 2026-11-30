@@ -13,6 +13,23 @@
       ['[교내장학] 2026학년도 2학기 외국어능력우수장학금 신청 안내', '학생지원과', '2026-11-11', 1389464],
       ['[교내장학] 2026학년도 2학기 마일리지 장학금 신청 안내', '학생지원과', '2026-11-10', 1389379]
     ].map(([title, dept, date, sid]) => ({ title, dept, date, link: VIEW + sid })),
+    calendar: [
+      ['2026-11-03', '2026-11-27', '2027학년도 1학기 모집단위 간 이동 신청', '미래교육과'],
+      ['2026-11-20', '2026-11-20', '수업일수 3/4선', '미래교육과'],
+      ['2026-11-20', '2026-11-20', '2026학년도 전기 졸업논문 심사결과 보고', '미래교육과'],
+      ['2026-11-24', '2026-11-24', '2027학년도 수시모집 합격자 발표', '입학처'],
+      ['2026-11-26', '2026-12-02', '2027학년도 1학기 복수·부전공 및 공유전공 신청', '미래교육과'],
+      ['2026-11-29', '2026-11-29', '2학기 개시 90일', '재무과'],
+      ['2026-12-03', '2026-12-31', '2학기 기말 교수강의평가', '미래교육과'],
+      ['2026-12-07', '2026-12-10', '휴업일 중 수업결손 보강일 4일', '미래교육과'],
+      ['2026-12-11', '2026-12-17', '2학기 기말고사', '미래교육과'],
+      ['2026-12-17', '2026-12-17', '2027학년도 1학기 재입학원 접수 마감', '미래교육과'],
+      ['2026-12-17', '2026-12-17', '2학기 종강', '미래교육과'],
+      ['2026-12-18', '2026-12-18', '동계 계절수업 개강', '미래교육과'],
+      ['2026-12-18', '2026-12-24', '2학기 성적입력', '미래교육과'],
+      ['2026-12-21', '2026-12-23', '2027학년도 수시모집 합격자 문서등록 기간', '입학처'],
+      ['2026-12-25', '2026-12-31', '2학기 성적열람 및 정정', '미래교육과']
+    ].map(([start, end, title, dept]) => ({ start, end, title, dept })),
     news: [
       ['우연으로 시작해, 열정으로 이어가는 기자의 길', 'uyeoneuro-sijaghae-yeoljeongeuro-ieoganeun-gijayi-gil', '2026/11/edt3vd_202611061421.jpg'],
       ['군산시, 대표 미식 축제 ‘2026 군산 짬뽕페스티벌’ 개최', 'gunsansi-daepyo-misig-cugje-2026-gunsan-jjambbongpeseutibeol-gaecoe', '2026/11/hh21fk_202611061414.jpg'],
@@ -46,9 +63,29 @@
     $('#notice-status').textContent = label;
     $('#notice-status').classList.toggle('is-live', !!live);
   }
+  // 학사일정: 오늘(한국시간) 기준으로 지난 일정은 빼고, 진행 중 · 다가오는 일정 4개를 보여 줍니다.
+  function renderCalendar() {
+    const box = $('#calendar-list');
+    if (!box || !state.calendar) return;
+    const today = kstNow().date, ms = d => Date.parse(d + 'T00:00:00Z'), md = d => `${+d.slice(5, 7)}.${+d.slice(8)}`;
+    const list = state.calendar.items.filter(e => e.end >= today)
+      .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end)).slice(0, 4);
+    if (!list.length) return box.replaceChildren(h('p', { class: 'quick-empty' }, '예정된 학사일정이 없어요.'));
+    box.replaceChildren(...list.map(e => {
+      const left = Math.round((ms(e.start) - ms(today)) / 864e5);
+      const label = left > 0 ? `D-${left}` : e.start === e.end ? '오늘' : '진행 중';
+      return h('div', { class: 'cal-item' },
+        h('div', { class: 'day' }, h('small', {}, `${+e.start.slice(5, 7)}월`), e.start.slice(8)),
+        h('div', { class: 'cal-body' }, h('strong', {}, e.title),
+          h('p', {}, [e.start === e.end ? md(e.start) : `${md(e.start)} – ${md(e.end)}`, e.dept].filter(Boolean).join(' · '))),
+        h('span', { class: 'dday' + (left > 0 ? '' : ' is-now') }, label));
+    }));
+  }
   async function refresh() {
-    await Promise.all([load('notices', ['/api/notices', 'data/notices.json']), load('news', ['/api/news', 'data/news.json'])]);
+    await Promise.all([load('notices', ['/api/notices', 'data/notices.json']), load('news', ['/api/news', 'data/news.json']),
+      load('calendar', ['/api/calendar', 'data/calendar.json'])]);
     renderNotices();
+    renderCalendar();
   }
 
   // eclass 남은 과제(예시): 로그인이 필요해 실제 연동은 하지 않습니다. 마감일은 오늘 기준으로 만듭니다.
@@ -88,5 +125,6 @@
 
   refresh();
   setInterval(refresh, 5 * 60 * 1000);
+  setInterval(renderCalendar, 60 * 1000); // 날짜가 바뀌면 지난 일정은 사라지고 D-day가 줄어듭니다
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();
