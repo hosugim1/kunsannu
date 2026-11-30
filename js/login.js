@@ -1,5 +1,5 @@
 // auth.enabled(Supabase 설정됨)면 실제 로그인, 아니면 시안 로그인으로 동작합니다.
-// 시안 로그인: 회원가입한 학번은 비밀번호를 확인하고 가입한 이름을 쓰고, 가입 안 한 학번은 예전처럼 학번이 이름으로 표시됩니다.
+// 시안 로그인: 회원가입한 학번만 들어올 수 있고, 비밀번호를 확인한 뒤 가입한 이름을 표시합니다.
 const $ = id => document.getElementById(id);
 const form = $('login-form'), idInput = $('login-id'), password = $('login-password'), error = $('login-error');
 const say = (text, ok = false) => { error.textContent = text; error.toggleAttribute('data-ok', ok); };
@@ -25,11 +25,8 @@ form.addEventListener('submit', async event => {
         saveId();
         enter(name, id);
     } else {
-        // 가입하지 않은 학번: 표시 이름 = 학번. students.js 표에 이름을 적어 둔 학번만 그 이름으로 바꿔 보여줍니다.
-        const listed = window.STUDENT_NAMES && Object.hasOwn(window.STUDENT_NAMES, id) ? window.STUDENT_NAMES[id] : '';
-        password.value = '';
-        saveId();
-        enter(listed || id, id);
+        // 시안 로그인: 회원가입한 학번만 들어올 수 있습니다.
+        say('가입되지 않은 학번입니다. 아래 회원가입을 먼저 해 주세요.');
     }
 });
 
