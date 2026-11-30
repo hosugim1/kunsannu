@@ -160,25 +160,28 @@ const endPointer = e => {
 document.addEventListener('pointerup', endPointer);
 document.addEventListener('pointercancel', endPointer);
 
-/* ---------- 오늘의 식단 (기본: 교직원) ---------- */
+/* ---------- 오늘의 식단 (기본: 학생회관) ---------- */
 const SLOT = { breakfast: '아침', lunch: '점심', dinner: '저녁' };
 let manual = null, lastSlot, lastDate;
 $('#meal-tabs').replaceChildren(...Object.entries(meals).map(([id, v]) => h('button', {
   type: 'button', 'data-dining': id, onclick: () => { manual = id; renderMeal(); }
 }, v.name)));
-const NONE = ['현재 등록된 식단이 없습니다', '전체 식단 보기에서 확인하세요.'];
+const NONE = ['현재 시간대 미운영', '전체 식단 보기에서 확인하세요.'];
 function renderMeal() {
   const now = kstNow(), slot = now.minutes < 580 ? 'breakfast' : now.minutes < 810 ? 'lunch' : 'dinner';
   if (lastSlot !== slot || lastDate !== now.date) { manual = null; lastSlot = slot; lastDate = now.date; } // 시간대가 바뀌면 다시 기본 식당
-  const id = manual || 'staff', venue = meals[id], menu = venue.days[now.date]?.[slot] || NONE;
-  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name} · ${SLOT[slot]}`;
+  const id = manual || 'hall', venue = meals[id], menu = venue.menu[slot] || NONE;
+  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name}${venue.sub ? ' ' + venue.sub : ''} · ${SLOT[slot]}`;
   $('#meal-main').textContent = menu[0];
   $('#meal-side').textContent = menu[1];
+  const ex = venue.extra && venue.extra.menu[slot], exBox = $('#meal-extra'); // 같은 탭에 함께 보여 줄 식단
+  exBox.hidden = !ex;
+  if (ex) exBox.replaceChildren(h('span', { class: 'food-tag' }, venue.extra.name), h('strong', {}, ex[0]), h('p', {}, ex[1]));
   $$('[data-dining]').forEach(b => { const on = b.dataset.dining === id; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', on); });
 }
 // 선택한 식당의 학교 공식 주간 식단표를 새 탭으로 엽니다.
 $('#food-detail').onclick = () => {
-  const venue = meals[manual || 'staff'];
+  const venue = meals[manual || 'hall'];
   open(venue.link, '_blank', 'noopener,noreferrer');
   toast(`${venue.name} 주간 식단표를 학교 홈페이지에서 열었습니다.`);
 };
