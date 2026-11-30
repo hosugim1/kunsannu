@@ -93,4 +93,22 @@ $('#portal').addEventListener('scroll', () => {
   box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.clientWidth) / 2 });
 }, { passive: true });
 
+// 분야 바로가기 줄: 마우스로 끌어서 좌우로 넘기고, 휠도 가로로 움직입니다 (터치는 기본 동작 그대로)
+const strip = $('#portal-index');
+let stripDrag = null, stripMoved = false;
+strip.style.cursor = 'grab';
+strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { stripDrag = { x: e.clientX, left: strip.scrollLeft }; stripMoved = false; } });
+document.addEventListener('pointermove', e => {
+  if (!stripDrag) return;
+  const dx = e.clientX - stripDrag.x;
+  if (!stripMoved && Math.abs(dx) < 6) return;
+  stripMoved = true; strip.scrollLeft = stripDrag.left - dx;
+});
+document.addEventListener('pointerup', () => { stripDrag = null; });
+strip.addEventListener('click', e => { if (stripMoved) { e.preventDefault(); e.stopPropagation(); stripMoved = false; } }, true); // 끈 뒤에는 클릭으로 치지 않음
+strip.addEventListener('wheel', e => {
+  if (strip.scrollWidth <= strip.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  strip.scrollLeft += e.deltaY; e.preventDefault();
+}, { passive: false });
+
 render();
