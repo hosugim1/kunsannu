@@ -166,7 +166,7 @@ let manual = null, lastSlot, lastDate;
 $('#meal-tabs').replaceChildren(...Object.entries(meals).map(([id, v]) => h('button', {
   type: 'button', 'data-dining': id, onclick: () => { manual = id; renderMeal(); }
 }, v.name)));
-const NONE = ['등록된 식단이 없어요', '전체 식단 보기에서 확인하세요.'];
+const NONE = ['현재 등록된 식단이 없습니다', '전체 식단 보기에서 확인하세요.'];
 function renderMeal() {
   const now = kstNow(), slot = now.minutes < 580 ? 'breakfast' : now.minutes < 810 ? 'lunch' : 'dinner';
   if (lastSlot !== slot || lastDate !== now.date) { manual = null; lastSlot = slot; lastDate = now.date; } // 시간대가 바뀌면 다시 기본 식당
