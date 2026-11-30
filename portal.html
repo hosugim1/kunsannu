@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="국립군산대학교 (모)통합정보 메뉴 시안">
+<title>(모)통합정보 · 국립군산대학교</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/portal.js"></script>
+</head>
+<body>
+<section class="portal" id="portal" aria-label="통합정보시스템 메뉴">
+<header class="portal-header">
+<a id="portal-back" href="main.html" aria-label="메인 화면으로">‹</a>
+<p><strong>통합정보시스템</strong><small>국립군산대학교 · 학사서비스</small></p>
+<a href="https://www.kunsan.ac.kr/" target="_blank" rel="noopener">학교홈</a>
+</header>
+<div class="portal-content">
+<label class="portal-search"><span aria-hidden="true">⌕</span><input id="portal-search" type="search" placeholder="전체 메뉴에서 검색하세요" aria-label="메뉴 검색" autocomplete="off"></label>
+<div class="tabs" id="portal-tabs" role="tablist" aria-label="메뉴 보기">
+<button type="button" class="tab active" role="tab" aria-selected="true" data-portal-tab="all">전체 메뉴</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-portal-tab="favorites">☆ 즐겨찾기</button>
+<button type="button" class="tab" role="tab" aria-selected="false" data-portal-tab="recent">최근 사용</button>
+</div>
+<nav class="chips" id="portal-index" aria-label="분야 바로가기">
+<button type="button" data-cat="cat-0"><span aria-hidden="true">🎓</span>학적</button>
+<button type="button" data-cat="cat-1"><span aria-hidden="true">📘</span>교과과정</button>
+<button type="button" data-cat="cat-2"><span aria-hidden="true">▶️</span>수업</button>
+<button type="button" data-cat="cat-3"><span aria-hidden="true">🗓️</span>수강</button>
+<button type="button" data-cat="cat-4"><span aria-hidden="true">📝</span>강의평가</button>
+<button type="button" data-cat="cat-5"><span aria-hidden="true">📊</span>성적</button>
+<button type="button" data-cat="cat-6"><span aria-hidden="true">💳</span>등록</button>
+<button type="button" data-cat="cat-7"><span aria-hidden="true">🏅</span>장학</button>
+<button type="button" data-cat="cat-8"><span aria-hidden="true">📚</span>교직</button>
+<button type="button" data-cat="cat-9"><span aria-hidden="true">🎓</span>졸업</button>
+<button type="button" data-cat="cat-10"><span aria-hidden="true">🧭</span>학생통합경력관리시스템</button>
+<button type="button" data-cat="cat-11"><span aria-hidden="true">🚀</span>역량개발시스템</button>
+<button type="button" data-cat="cat-12"><span aria-hidden="true">🚌</span>통학버스</button>
+<button type="button" data-cat="cat-13"><span aria-hidden="true">📮</span>민원신청</button>
+<button type="button" data-cat="cat-14"><span aria-hidden="true">🏠</span>학생생활관</button>
+<button type="button" data-cat="cat-15"><span aria-hidden="true">🏟️</span>체육시설</button>
+<button type="button" data-cat="cat-16"><span aria-hidden="true">💡</span>교육혁신처</button>
+<button type="button" data-cat="cat-17"><span aria-hidden="true">🤝</span>동아리</button>
+<button type="button" data-cat="cat-18"><span aria-hidden="true">⚙️</span>시스템</button>
+</nav>
+<div class="portal-summary"><span id="portal-summary">19개 분야 · 82개 메뉴</span><button id="portal-toggle" type="button">모두 펼치기</button></div>
+<div id="portal-all">
+<details class="group" id="cat-0" data-category="학적">
+<summary><span aria-hidden="true">🎓</span>학적<small>7개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">학적기본정보</button><button type="button" class="star" data-name="학적기본정보"></button></div>
+<div class="portal-item"><button type="button" class="name">영문이름등록</button><button type="button" class="star" data-name="영문이름등록"></button></div>
+<div class="portal-item"><button type="button" class="name">전공배정신청</button><button type="button" class="star" data-name="전공배정신청"></button></div>
+<div class="portal-item"><button type="button" class="name">복수(부)/공유전공 신청</button><button type="button" class="star" data-name="복수(부)/공유전공 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">MD / MCD 신청</button><button type="button" class="star" data-name="MD / MCD 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">모집단위간 이동 신청</button><button type="button" class="star" data-name="모집단위간 이동 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">휴학 신청</button><button type="button" class="star" data-name="휴학 신청"></button></div>
+</div>
+</details>
+<details class="group" id="cat-1" data-category="교과과정">
+<summary><span aria-hidden="true">📘</span>교과과정<small>4개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">교과목조회</button><button type="button" class="star" data-name="교과목조회"></button></div>
+<div class="portal-item"><button type="button" class="name">교과과정조회(학부)</button><button type="button" class="star" data-name="교과과정조회(학부)"></button></div>
+<div class="portal-item"><button type="button" class="name">대체 동일 교과목조회</button><button type="button" class="star" data-name="대체 동일 교과목조회"></button></div>
+<div class="portal-item"><button type="button" class="name">선수과목 조회</button><button type="button" class="star" data-name="선수과목 조회"></button></div>
+</div>
+</details>
+<details class="group" id="cat-2" data-category="수업">
+<summary><span aria-hidden="true">▶️</span>수업<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">계절수업수요조사</button><button type="button" class="star" data-name="계절수업수요조사"></button></div>
+<div class="portal-item"><button type="button" class="name">출결내역조회</button><button type="button" class="star" data-name="출결내역조회"></button></div>
+</div>
+</details>
+<details class="group" id="cat-3" data-category="수강">
+<summary><span aria-hidden="true">🗓️</span>수강<small>10개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">수강신청 내역</button><button type="button" class="star" data-name="수강신청 내역"></button></div>
+<div class="portal-item"><button type="button" class="name">수강신청취소(학부)</button><button type="button" class="star" data-name="수강신청취소(학부)"></button></div>
+<div class="portal-item"><button type="button" class="name">전공 개설 과목 조회</button><button type="button" class="star" data-name="전공 개설 과목 조회"></button></div>
+<div class="portal-item"><button type="button" class="name">교양 개설 과목 조회(학과)</button><button type="button" class="star" data-name="교양 개설 과목 조회(학과)"></button></div>
+<div class="portal-item"><button type="button" class="name">교양 개설 과목 조회(이수)</button><button type="button" class="star" data-name="교양 개설 과목 조회(이수)"></button></div>
+<div class="portal-item"><button type="button" class="name">OCU 개설 과목 조회</button><button type="button" class="star" data-name="OCU 개설 과목 조회"></button></div>
+<div class="portal-item"><button type="button" class="name">KCU 개설 과목 조회</button><button type="button" class="star" data-name="KCU 개설 과목 조회"></button></div>
+<div class="portal-item"><button type="button" class="name">원격 강의 개설 과목</button><button type="button" class="star" data-name="원격 강의 개설 과목"></button></div>
+<div class="portal-item"><button type="button" class="name">대체 동일 교과목조회</button><button type="button" class="star" data-name="대체 동일 교과목조회"></button></div>
+<div class="portal-item"><button type="button" class="name">출석인정 신청</button><button type="button" class="star" data-name="출석인정 신청"></button></div>
+</div>
+</details>
+<details class="group" id="cat-4" data-category="강의평가">
+<summary><span aria-hidden="true">📝</span>강의평가<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">강의평가</button><button type="button" class="star" data-name="강의평가"></button></div>
+<div class="portal-item"><button type="button" class="name">중간강의평가</button><button type="button" class="star" data-name="중간강의평가"></button></div>
+</div>
+</details>
+<details class="group" id="cat-5" data-category="성적">
+<summary><span aria-hidden="true">📊</span>성적<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">성적조회</button><button type="button" class="star" data-name="성적조회"></button></div>
+<div class="portal-item"><button type="button" class="name">현재학기 성적조회</button><button type="button" class="star" data-name="현재학기 성적조회"></button></div>
+</div>
+</details>
+<details class="group" id="cat-6" data-category="등록">
+<summary><span aria-hidden="true">💳</span>등록<small>4개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">등록정보</button><button type="button" class="star" data-name="등록정보"></button></div>
+<div class="portal-item"><button type="button" class="name">고지서출력</button><button type="button" class="star" data-name="고지서출력"></button></div>
+<div class="portal-item"><button type="button" class="name">분할납부신청</button><button type="button" class="star" data-name="분할납부신청"></button></div>
+<div class="portal-item"><button type="button" class="name">자치회비 고지서 출력</button><button type="button" class="star" data-name="자치회비 고지서 출력"></button></div>
+</div>
+</details>
+<details class="group" id="cat-7" data-category="장학">
+<summary><span aria-hidden="true">🏅</span>장학<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">장학금 신청</button><button type="button" class="star" data-name="장학금 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">장학금 수혜확인서 발급</button><button type="button" class="star" data-name="장학금 수혜확인서 발급"></button></div>
+</div>
+</details>
+<details class="group" id="cat-8" data-category="교직">
+<summary><span aria-hidden="true">📚</span>교직<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">적성/인성 시험</button><button type="button" class="star" data-name="적성/인성 시험"></button></div>
+<div class="portal-item"><button type="button" class="name">학생_교원적성인성검사</button><button type="button" class="star" data-name="학생_교원적성인성검사"></button></div>
+</div>
+</details>
+<details class="group" id="cat-9" data-category="졸업">
+<summary><span aria-hidden="true">🎓</span>졸업<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">졸업학점 조회(졸업대상자)</button><button type="button" class="star" data-name="졸업학점 조회(졸업대상자)"></button></div>
+<div class="portal-item"><button type="button" class="name">졸업학점 조회(재학생대상)</button><button type="button" class="star" data-name="졸업학점 조회(재학생대상)"></button></div>
+</div>
+</details>
+<details class="group" id="cat-10" data-category="학생통합경력관리시스템">
+<summary><span aria-hidden="true">🧭</span>학생통합경력관리시스템<small>10개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">책임지도교수 상담</button><button type="button" class="star" data-name="책임지도교수 상담"></button></div>
+<div class="portal-item"><button type="button" class="name">상담사상담/검사</button><button type="button" class="star" data-name="상담사상담/검사"></button></div>
+<div class="portal-item"><button type="button" class="name">자기탐색</button><button type="button" class="star" data-name="자기탐색"></button></div>
+<div class="portal-item"><button type="button" class="name">직업탐색</button><button type="button" class="star" data-name="직업탐색"></button></div>
+<div class="portal-item"><button type="button" class="name">자격증트랙제도</button><button type="button" class="star" data-name="자격증트랙제도"></button></div>
+<div class="portal-item"><button type="button" class="name">취업지원</button><button type="button" class="star" data-name="취업지원"></button></div>
+<div class="portal-item"><button type="button" class="name">NCS온라인검사시스템</button><button type="button" class="star" data-name="NCS온라인검사시스템"></button></div>
+<div class="portal-item"><button type="button" class="name">커뮤니티</button><button type="button" class="star" data-name="커뮤니티"></button></div>
+<div class="portal-item"><button type="button" class="name">마이페이지</button><button type="button" class="star" data-name="마이페이지"></button></div>
+<div class="portal-item"><button type="button" class="name">진로탐색학점제</button><button type="button" class="star" data-name="진로탐색학점제"></button></div>
+</div>
+</details>
+<details class="group" id="cat-11" data-category="역량개발시스템">
+<summary><span aria-hidden="true">🚀</span>역량개발시스템<small>5개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">시스템소개</button><button type="button" class="star" data-name="시스템소개"></button></div>
+<div class="portal-item"><button type="button" class="name">역량진단</button><button type="button" class="star" data-name="역량진단"></button></div>
+<div class="portal-item"><button type="button" class="name">비교과 신청/이력관리</button><button type="button" class="star" data-name="비교과 신청/이력관리"></button></div>
+<div class="portal-item"><button type="button" class="name">활동 포트폴리오</button><button type="button" class="star" data-name="활동 포트폴리오"></button></div>
+<div class="portal-item"><button type="button" class="name">커뮤니티</button><button type="button" class="star" data-name="커뮤니티"></button></div>
+</div>
+</details>
+<details class="group" id="cat-12" data-category="통학버스">
+<summary><span aria-hidden="true">🚌</span>통학버스<small>5개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">통학버스 신청</button><button type="button" class="star" data-name="통학버스 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">하교시간 예약</button><button type="button" class="star" data-name="하교시간 예약"></button></div>
+<div class="portal-item"><button type="button" class="name">통학버스 신청확인</button><button type="button" class="star" data-name="통학버스 신청확인"></button></div>
+<div class="portal-item"><button type="button" class="name">고지서및납부확인서</button><button type="button" class="star" data-name="고지서및납부확인서"></button></div>
+<div class="portal-item"><button type="button" class="name">승차내역 조회</button><button type="button" class="star" data-name="승차내역 조회"></button></div>
+</div>
+</details>
+<details class="group" id="cat-13" data-category="민원신청">
+<summary><span aria-hidden="true">📮</span>민원신청<small>7개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">IT서비스센터</button><button type="button" class="star" data-name="IT서비스센터"></button></div>
+<div class="portal-item"><button type="button" class="name">시설보수 신청</button><button type="button" class="star" data-name="시설보수 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">행정 신청</button><button type="button" class="star" data-name="행정 신청"></button></div>
+<div class="portal-item"><button type="button" class="name">KS 에듀 서포트</button><button type="button" class="star" data-name="KS 에듀 서포트"></button></div>
+<div class="portal-item"><button type="button" class="name">생활관(누리관)</button><button type="button" class="star" data-name="생활관(누리관)"></button></div>
+<div class="portal-item"><button type="button" class="name">생활관(황룡관, 나래관)</button><button type="button" class="star" data-name="생활관(황룡관, 나래관)"></button></div>
+<div class="portal-item"><button type="button" class="name">생활관(직영관)</button><button type="button" class="star" data-name="생활관(직영관)"></button></div>
+</div>
+</details>
+<details class="group" id="cat-14" data-category="학생생활관">
+<summary><span aria-hidden="true">🏠</span>학생생활관<small>13개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">입사신청</button><button type="button" class="star" data-name="입사신청"></button></div>
+<div class="portal-item"><button type="button" class="name">입사확인 및 고지서출력</button><button type="button" class="star" data-name="입사확인 및 고지서출력"></button></div>
+<div class="portal-item"><button type="button" class="name">생활관 호실 선택</button><button type="button" class="star" data-name="생활관 호실 선택"></button></div>
+<div class="portal-item"><button type="button" class="name">외박신청</button><button type="button" class="star" data-name="외박신청"></button></div>
+<div class="portal-item"><button type="button" class="name">상벌점 내역 조회</button><button type="button" class="star" data-name="상벌점 내역 조회"></button></div>
+<div class="portal-item"><button type="button" class="name">RC Point 내역 조회</button><button type="button" class="star" data-name="RC Point 내역 조회"></button></div>
+<div class="portal-item"><button type="button" class="name">중간입사신청</button><button type="button" class="star" data-name="중간입사신청"></button></div>
+<div class="portal-item"><button type="button" class="name">주말식사신청</button><button type="button" class="star" data-name="주말식사신청"></button></div>
+<div class="portal-item"><button type="button" class="name">생활관비납부조회</button><button type="button" class="star" data-name="생활관비납부조회"></button></div>
+<div class="portal-item"><button type="button" class="name">학생생활관환불계좌정보</button><button type="button" class="star" data-name="학생생활관환불계좌정보"></button></div>
+<div class="portal-item"><button type="button" class="name">코로나-19 관련 수요조사</button><button type="button" class="star" data-name="코로나-19 관련 수요조사"></button></div>
+<div class="portal-item"><button type="button" class="name">결핵확인서등록</button><button type="button" class="star" data-name="결핵확인서등록"></button></div>
+<div class="portal-item"><button type="button" class="name">일일체크신청</button><button type="button" class="star" data-name="일일체크신청"></button></div>
+</div>
+</details>
+<details class="group" id="cat-15" data-category="체육시설">
+<summary><span aria-hidden="true">🏟️</span>체육시설<small>1개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">체육시설예약</button><button type="button" class="star" data-name="체육시설예약"></button></div>
+</div>
+</details>
+<details class="group" id="cat-16" data-category="교육혁신처">
+<summary><span aria-hidden="true">💡</span>교육혁신처<small>1개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">카피킬러시스템</button><button type="button" class="star" data-name="카피킬러시스템"></button></div>
+</div>
+</details>
+<details class="group" id="cat-17" data-category="동아리">
+<summary><span aria-hidden="true">🤝</span>동아리<small>1개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">동아리신청</button><button type="button" class="star" data-name="동아리신청"></button></div>
+</div>
+</details>
+<details class="group" id="cat-18" data-category="시스템">
+<summary><span aria-hidden="true">⚙️</span>시스템<small>2개</small></summary>
+<div class="items">
+<div class="portal-item"><button type="button" class="name">비밀번호 변경(개인)</button><button type="button" class="star" data-name="비밀번호 변경(개인)"></button></div>
+<div class="portal-item"><button type="button" class="name">일정관리</button><button type="button" class="star" data-name="일정관리"></button></div>
+</div>
+</details>
+</div>
+<div id="portal-result" hidden></div>
+<p class="portal-footnote">※ 메뉴 구성은 제공된 화면을 바탕으로 재구성한 과제용 시안입니다. 실제 학사 정보 조회 및 신청은 학교 공식 시스템에서 진행해야 합니다.</p>
+</div>
+<nav class="portal-bottom" id="portal-bottom" aria-label="통합정보 메뉴 하단">
+<a href="main.html"><span aria-hidden="true">⌂</span>홈</a>
+<button type="button" data-portal-tab="all"><span aria-hidden="true">▦</span>전체 메뉴</button>
+<button type="button" data-portal-tab="favorites"><span aria-hidden="true">☆</span>즐겨찾기</button>
+<button type="button" data-portal-tab="recent"><span aria-hidden="true">↺</span>최근 사용</button>
+</nav>
+</section>
+<dialog id="modal" aria-labelledby="modal-title">
+<h2 id="modal-title"></h2>
+<p id="modal-body"></p>
+<a class="quick-more" id="modal-link" href="https://portal.kunsan.ac.kr/" target="_blank" rel="noopener noreferrer">공식 통합정보시스템 열기 ↗</a>
+<form method="dialog" class="actions"><button>닫기</button></form>
+</dialog>
+</body>
+</html>
