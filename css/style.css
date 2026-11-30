@@ -148,8 +148,8 @@ main { display: flex; flex-direction: column; padding: .4rem .5rem; }
 .portal-header p { flex: 1; }
 .portal-header strong { display: block; font-size: 1rem; }
 .portal-header small { font-size: .625rem; color: #d8e6ff; }
-.portal-header a { padding: .5rem .65rem; border: 1px solid #ffffff66; border-radius: .6rem; font-size: .6875rem; text-decoration: none; }
-#portal-back { width: 2.4rem; height: 2.4rem; border: 0; border-radius: .7rem; background: #ffffff22; color: #fff; font-size: 1.7rem; line-height: 1; }
+.portal-header a:not(#portal-back) { padding: .5rem .65rem; border: 1px solid #ffffff66; border-radius: .6rem; font-size: .6875rem; text-decoration: none; }
+#portal-back { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .7rem; background: #ffffff22; color: #fff; font-size: 1.7rem; line-height: 1; text-decoration: none; }
 .portal-content { padding: .75rem .75rem 1.5rem; }
 .portal-search { display: flex; align-items: center; gap: .55rem; height: 2.9rem; padding: 0 .9rem; border: 1px solid #dce6f5; border-radius: .9rem; background: var(--surface); }
 .portal-search span { font-size: 1.5rem; color: #5276ac; }
@@ -181,7 +181,7 @@ main { display: flex; flex-direction: column; padding: .4rem .5rem; }
 .portal-empty { padding: 1.9rem .75rem; border: 1px dashed #c5d3e8; border-radius: .8rem; background: var(--surface); color: var(--gray); font-size: .75rem; text-align: center; }
 .portal-footnote { margin: 1rem .2rem; color: #8290a5; font-size: .625rem; line-height: 1.7; }
 .portal-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 7; display: flex; justify-content: space-around; max-width: 30rem; margin: 0 auto; padding: .55rem .4rem calc(.55rem + env(safe-area-inset-bottom)); border-top: 1px solid #e0e8f4; background: var(--surface); }
-.portal-bottom button { display: flex; flex-direction: column; align-items: center; gap: .15rem; border: 0; background: none; color: #6b7a92; font-size: .625rem; }
+.portal-bottom button, .portal-bottom a { display: flex; text-decoration: none; flex-direction: column; align-items: center; gap: .15rem; border: 0; background: none; color: #6b7a92; font-size: .625rem; }
 .portal-bottom span { font-size: 1.2rem; }
 .portal-bottom .active { color: #1d58b9; font-weight: 800; }
 
