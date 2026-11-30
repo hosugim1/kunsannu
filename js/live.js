@@ -60,10 +60,10 @@
   window.quickInfo = {
     portal(box) {
       note(box, '(모)통합정보에서 즐겨찾기한 메뉴');
-      if (!portal.favs.length) return note(box, '아직 즐겨찾기한 메뉴가 없어요. 통합정보 메뉴의 ☆를 눌러 추가하세요.', 'quick-empty');
-      box.append(h('div', { class: 'quick-list' }, ...portal.favs.map(name => h('button', {
-        type: 'button', class: 'quick-item', onclick: () => { $('#modal').close(); portal.open('favorites'); }
-      }, h('strong', {}, name), h('small', {}, portalMenus.find(g => g.items.includes(name))?.name || '')))));
+      if (!portalFavs().length) return note(box, '아직 즐겨찾기한 메뉴가 없어요. 통합정보 메뉴의 ☆를 눌러 추가하세요.', 'quick-empty');
+      box.append(h('div', { class: 'quick-list' }, ...portalFavs().map(name => h('button', {
+        type: 'button', class: 'quick-item', onclick: () => { location.href = 'portal.html?tab=favorites'; }
+      }, h('strong', {}, name), h('small', {}, '(모)통합정보')))));
     },
     eclass(box) {
       const tasks = sampleTasks();
