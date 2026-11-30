@@ -122,6 +122,9 @@ main > * { flex: none; }
 .food-tag { display: inline-block; padding: .15rem .4rem; border-radius: .4rem; background: #fff1b8; color: var(--navy); font-size: .625rem; }
 #meal-main { display: block; margin-top: .4rem; font-size: .8125rem; }
 #meal-side { font-size: .6875rem; color: var(--gray); }
+#meal-extra { margin-top: .6rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+#meal-extra strong { display: block; margin-top: .4rem; font-size: .8125rem; font-weight: 600; }
+#meal-extra p { font-size: .6875rem; color: var(--gray); }
 #food-detail { padding: .2rem 0; border: 0; background: none; color: var(--brand); font-size: .625rem; white-space: nowrap; }
 .dday { padding: .1rem .55rem; border-radius: 99px; background: var(--gold); color: var(--navy); font-size: .6875rem; font-weight: 600; }
 .dday.is-ended { background: var(--line); color: var(--gray); }
