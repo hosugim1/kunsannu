@@ -97,10 +97,10 @@ main > * { flex: none; }
 #services { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; cursor: grab; }
 #services::-webkit-scrollbar { display: none; }
 #services.dragging { scroll-snap-type: none; cursor: grabbing; }
-.service-page { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(3.1rem, 7.6dvh, 3.9rem); gap: .25rem; padding: .4rem; scroll-snap-align: start; scroll-snap-stop: always; }
+.service-page { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(4.2rem, 10dvh, 5rem); gap: .25rem; padding: .4rem; scroll-snap-align: start; scroll-snap-stop: always; }
 .service { position: relative; min-width: 0; }
 .service.is-favorite::after { content: '★'; position: absolute; top: .1rem; right: .3rem; color: #e6a800; font-size: .7rem; pointer-events: none; }
-.open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; width: 100%; height: 100%; padding: .2rem; border: 0; border-radius: .5rem; background: none; font-size: .6875rem; font-weight: 600; line-height: 1.25; text-align: center; overflow-wrap: anywhere; touch-action: pan-x pan-y; user-select: none; -webkit-touch-callout: none; }
+.open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; width: 100%; height: 100%; padding: .2rem; border: 0; border-radius: .5rem; background: none; font-size: .6875rem; font-weight: 600; line-height: 1.25; text-align: center; word-break: keep-all; overflow-wrap: anywhere; touch-action: pan-x pan-y; user-select: none; -webkit-touch-callout: none; }
 .open.pressing { background: var(--sky); transform: scale(.96); }
 .icon { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: var(--sky); color: var(--brand); font-size: 1rem; font-weight: 800; }
 .page-dots { display: flex; justify-content: center; }
