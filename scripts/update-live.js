@@ -1,8 +1,9 @@
-// GitHub Actions가 주기적으로 실행: 학교 공지·군산대 신문·학부 학사일정을 가져와 data/*.json 으로 저장 (Node.js 18 이상)
+// 공지는 학교 홈페이지 '일반공지' 게시판(BBS_0000008)을 읽는다.
+// GitHub Actions가 주기적으로 실행: 학교 공지·군산대 신문을 가져와 data/*.json 으로 저장 (Node.js 18 이상)
 // 브라우저에서 학교 사이트를 직접 부르면 보안 규칙(CORS)으로 막히므로, 서버 역할을 Actions가 대신한다.
 const fs = require('fs');
 const BASE = 'https://www.kunsan.ac.kr';
-const NOTICE_URL = BASE + '/board/list.kunsan?boardId=BBS_0000009&menuCd=DOM_000000105001002000&startPage=1';
+const NOTICE_URL = BASE + '/board/list.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&startPage=1';
 const NEWS_URL = 'https://press.kunsan.ac.kr/rss/';
 // 학부 학사일정: 3~12월은 해당 학년도, 1~2월은 전년도 학년도 표에 들어 있다
 const KST = new Date(Date.now() + 9 * 36e5);
