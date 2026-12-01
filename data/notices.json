@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "title": "[농생명바이오·생태 특성화 분야] 생명과학과 오픈랩 신청 안내(12/9)",
+   "dept": "생명과학과",
+   "date": "2026-12-01",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390465"
+  },
+  {
+   "title": "[교양교육지원센터] 교양 학습성과 경진대회 재안내",
+   "dept": "미래교육과",
+   "date": "2026-12-01",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390440"
+  },
+  {
    "title": "[학생상담센터] 2026학년도 2학기 공개사례발표회 안내",
    "dept": "학생상담센터",
    "date": "2026-12-01",
@@ -35,19 +47,7 @@
    "dept": "미래교육과",
    "date": "2026-11-30",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390381"
-  },
-  {
-   "title": "[인권센터] 인권소식지 3호 발간(폭력예방교육 집중이수기간)",
-   "dept": "인권센터",
-   "date": "2026-11-27",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390316"
-  },
-  {
-   "title": "[미래교육과] 2026학년도 교양교육과정 만족도 조사 설문 참여하고 배달의민족 상품권 받자!",
-   "dept": "미래교육과",
-   "date": "2026-11-27",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390265"
   }
  ],
- "fetchedAt": "2026-12-01T06:37:32.215Z"
+ "fetchedAt": "2026-12-01T13:06:20.226Z"
 }
