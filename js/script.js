@@ -61,8 +61,11 @@ function renderServices() {
   syncDots();
 }
 function syncDots() {
-  const page = Math.round(pager.scrollLeft / pager.clientWidth);
+  const page = Math.round(pager.scrollLeft / pager.clientWidth), last = pager.children.length - 1, more = $('#services-next');
   $$('#dots button').forEach((b, i) => { b.classList.toggle('current', i === page); b.setAttribute('aria-current', i === page); });
+  // 오른쪽에 더 있으면 → , 마지막 페이지면 처음(왼쪽)으로 돌아가므로 ←
+  more.hidden = last < 1;
+  more.textContent = page >= last ? '← 처음으로 돌아가기' : '옆으로 넘겨 더 보기 →';
 }
 pager.addEventListener('scroll', syncDots, { passive: true });
 $('#services-next').onclick = () => {
