@@ -1,5 +1,5 @@
 // (모)통합정보 메뉴 페이지: 메뉴는 portal.html에 적혀 있고, 여기서는 검색·즐겨찾기·최근 사용만 맡습니다.
-const PFAV = 'ksnu-portal-favorites', PRECENT = 'ksnu-portal-recent';
+const PFAV = userKey('ksnu-portal-favorites'), PRECENT = userKey('ksnu-portal-recent'); // 학번별로 따로 저장
 const state = {
   tab: new URLSearchParams(location.search).get('tab') || 'all',
   favs: arr(store.get(PFAV, [])), recent: arr(store.get(PRECENT, []))

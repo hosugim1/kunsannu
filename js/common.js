@@ -13,3 +13,10 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 };
 const arr = v => (Array.isArray(v) ? v : []);
+// 학번별 저장: 즐겨찾기처럼 사람마다 달라야 하는 값은 키 뒤에 학번을 붙여 따로 저장합니다.
+// 로그인할 때 sessionStorage에 학번(campus-user-sid)을 넣어 두므로, 페이지가 열리자마자 바로 읽을 수 있습니다.
+const userKey = base => {
+  let sid = '';
+  try { sid = (sessionStorage.getItem('campus-user-sid') || '').trim().toLowerCase(); } catch (e) {}
+  return sid ? `${base}:${sid}` : base;
+};
