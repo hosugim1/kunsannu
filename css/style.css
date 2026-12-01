@@ -124,7 +124,7 @@ main > * { flex: none; }
 .meal-tabs .selected { background: var(--brand); color: #fff; }
 .food-tag { display: inline-block; padding: .25rem .6rem; border-radius: .5rem; background: #ffe27a; color: var(--navy); font-size: .75rem; font-weight: 800; }
 #meal-main, #meal-side, #meal-extra strong, #meal-extra p { display: inline; margin: 0; font-size: .8125rem; font-weight: 400; line-height: 1.6; color: var(--ink); }
-.meal-text, #meal-extra { word-break: keep-all; overflow-wrap: break-word; } /* 줄이 땁 찼야 넘어가고, 음식 이름은 중간에서 끊지 않는다 */
+.meal-text, #meal-extra { word-break: keep-all; overflow-wrap: break-word; } /* 줄이 꽉 차야 넘어가고, 음식 이름은 중간에서 끊지 않는다 */
 #meal-main::after { content: ' \00b7 '; }
 #meal-side:empty, #meal-extra p:empty { display: none; }
 #meal-label { margin-bottom: .4rem; }
