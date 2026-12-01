@@ -4,3 +4,6 @@ window.SUPABASE_CONFIG = {
     url: 'https://dtjspzrwnwtzukgrkodr.supabase.co',
     key: 'sb_publishable_GDeE90IlwTaKFHXlkLHLzA_cDVnlS0O'
 };
+
+// 공지·신문·학사일정을 실시간으로 가져오는 Cloudflare 중계 서버 주소 (worker/live-api.js). 비워 두면 data/*.json 을 씁니다.
+window.LIVE_API = 'https://bitter-tooth-120c.hosugim1.workers.dev';
