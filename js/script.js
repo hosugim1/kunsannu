@@ -1,5 +1,5 @@
 // 화면 동작: 서비스 목록 · 빠른 정보 · 식단 · 서비스 설정 (통합정보 메뉴는 portal.html / portal.js)
-const portalFavs = () => arr(store.get('ksnu-portal-favorites', [])); // portal.html에서 즐겨찾기한 메뉴 이름
+const portalFavs = () => arr(store.get(userKey('ksnu-portal-favorites'), [])); // portal.html에서 즐겨찾기한 메뉴 이름
 let toastTimer;
 const toast = text => {
   $('#status').textContent = text;
@@ -35,7 +35,7 @@ modal.addEventListener('close', () => {
 });
 
 /* ---------- 서비스 목록 ---------- */
-const PREF = 'ksnu-service-preferences-v1', ORDER = 'ksnu-service-order-v2', FAV = 'ksnu-demo-favorites-v1';
+const PREF = 'ksnu-service-preferences-v1', ORDER = 'ksnu-service-order-v2', FAV = userKey('ksnu-demo-favorites-v1'); // 학번별로 따로 저장
 const byId = id => services.find(s => s.id === id);
 let prefs = store.get(PREF, {}), order = arr(store.get(ORDER, []));
 if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) prefs = {};
