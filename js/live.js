@@ -38,21 +38,23 @@
       ['읽는 책에서 즐기는 책으로, 달라지는 독서 문화', 'ilgneun-caegeseo-jeulgineun-caegeuro-dalrajineun-dogseo-munhwa', '2026/10/xecpad_202610291239.jpg']
     ].map(([title, slug, img]) => ({ title, date: '2026-10-29', link: `${PRESS}${slug}/`, image: IMG + img }))
   };
+  const API = String(window.LIVE_API || '').replace(/\/+$/, ''); // config.js 의 LIVE_API(Cloudflare 중계 서버 주소)
   const state = {};
   const clock = iso => new Date(iso).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
 
-  // 서버(/api)가 있으면 실시간, 없으면 GitHub Actions가 주기적으로 갱신하는 data/*.json, 그것도 없으면 저장된 목록
+  // 중계 서버(LIVE_API 또는 /api)가 있으면 실시간, 없으면 GitHub Actions가 주기적으로 갱신하는 data/*.json, 그것도 없으면 저장된 목록
   async function load(name, paths) {
     for (const path of paths) {
       try {
-        const res = await fetch(path, { cache: 'no-store' });
+        const isApi = /^(\/|https?:)/.test(path); // 중계 서버 주소인지(data/*.json 은 아님)
+        const res = await fetch(path, { cache: 'no-store', signal: AbortSignal.timeout(isApi ? 8000 : 15000) });
         if (!res.ok) throw new Error(res.status);
         const data = await res.json();
         if (!Array.isArray(data.items) || !data.items.length) throw new Error('empty');
         const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
           .formatToParts(new Date(data.fetchedAt)).map(x => [x.type, x.value]));
         const at = `${t.month}.${t.day} ${t.hour}:${t.minute}`; // 예: 11.30 23:00
-        state[name] = { items: data.items, label: path.startsWith('/') ? `실시간 · ${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
+        state[name] = { items: data.items, label: isApi ? `실시간 · ${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
         return;
       } catch { /* 다음 경로 */ }
     }
@@ -84,8 +86,8 @@
     }));
   }
   async function refresh() {
-    await Promise.all([load('notices', ['/api/notices', 'data/notices.json']), load('news', ['/api/news', 'data/news.json']),
-      load('calendar', ['/api/calendar', 'data/calendar.json'])]);
+    const src = name => [API ? `${API}/${name}` : `/api/${name}`, `data/${name}.json`];
+    await Promise.all([load('notices', src('notices')), load('news', src('news')), load('calendar', src('calendar'))]);
     renderNotices();
     renderCalendar();
   }
