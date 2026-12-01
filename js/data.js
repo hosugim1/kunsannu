@@ -3,6 +3,7 @@
 const services = [
   ['portal', '(모)통합정보', '▦', '학적·성적·등록 정보 확인'],
   ['course', '수강신청(학부)', '▤', '신청 학점 18학점 · 6과목', 'https://kis.kunsan.ac.kr/module/extIndex.do?menuSeq=4675'],
+  ['season', '계절학기신청(학부)', '☀', '계절학기 수강신청', 'https://kis.kunsan.ac.kr/module/extIndex.do?menuSeq=4678'],
   ['student', '신분증', '▣', '김군산 · 컴퓨터소프트웨어특성화대학\n모바일 신분증 보기'],
   ['eclass', 'eclass', 'E', '진행 강좌 6개\n미제출 과제 2개', 'https://eclass.kunsan.ac.kr/Main.do?cmd=viewHome&userDTO.localeKey=ko'],
   ['ai', 'ai허브', 'AI', '군산대 AI 서비스(팩트챗)\n군산대 크레딧: 매월 5,000 크레딧', 'https://kunsan.factchat.bot/auth'],
