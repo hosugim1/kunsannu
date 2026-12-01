@@ -13,8 +13,8 @@
     }
     if (!name) { location.replace('index.html'); return; }
     document.querySelector('.profile h1').textContent = name + ' 님';
-    document.querySelector('.avatar').textContent = name.slice(0, 2);
-    document.getElementById('my-avatar').textContent = name.slice(0, 2);
+    document.querySelector('.avatar').textContent = name;
+    document.getElementById('my-avatar').textContent = name;
     document.getElementById('my-name').textContent = name + ' 님';
     document.getElementById('my-id').textContent = sid || name;
     document.querySelectorAll('.logout').forEach(link => link.addEventListener('click', async event => {
