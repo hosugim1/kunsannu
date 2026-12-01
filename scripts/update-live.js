@@ -1,4 +1,4 @@
-// 공지는 학교 홈페이지 '일반공지' 게시판(BBS_0000008)을 읽는다. (2026-12-01 갱신 확인용 수정)
+// 공지는 학교 홈페이지 '일반공지' 게시판(BBS_0000008)을 읽는다.
 // GitHub Actions가 주기적으로 실행: 학교 공지·군산대 신문을 가져와 data/*.json 으로 저장 (Node.js 18 이상)
 // 브라우저에서 학교 사이트를 직접 부르면 보안 규칙(CORS)으로 막히므로, 서버 역할을 Actions가 대신한다.
 const fs = require('fs');
@@ -72,10 +72,10 @@ async function save(file, url, parse, limit) {
     const items = parse(await res.text()).slice(0, limit);
     if (!items.length) throw new Error('파싱 결과 없음');
     const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-    // 내용이 같으면 파일을 건드리지 않아 불필요한 커밋을 막는다
-    if (old && JSON.stringify(old.items) === JSON.stringify(items)) return console.log(file, '변경 없음');
+    const same = old && JSON.stringify(old.items) === JSON.stringify(items);
+    // 내용이 같아도 '확인한 시각(fetchedAt)'은 매번 갱신한다. 화면의 '기준' 시각이 마지막 확인 시각을 보여 준다.
     fs.writeFileSync(file, JSON.stringify({ items, fetchedAt: new Date().toISOString() }, null, 1) + '\n');
-    console.log(file, '갱신', items.length + '건');
+    console.log(file, same ? '내용 같음, 확인 시각만 갱신' : '갱신', items.length + '건');
   } catch (error) {
     console.error(file, '실패:', error.message);   // 실패하면 직전 파일을 그대로 둔다
   }
