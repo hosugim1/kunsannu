@@ -9,9 +9,9 @@ const services = [
   ['qr', 'qr스캔', '▧', 'QR 코드를 스캔하는 서비스입니다.\n과제 시안에서는 카메라를 실행하지 않습니다.'],
   ['homepage', '홈페이지', '⌂', '학교 홈페이지 바로가기', 'https://www.kunsan.ac.kr/'],
   ['certificate', '전자 증명서 발급', '✔', '재학증명서 등 전자 증명서 발급', 'https://unc.doculink.co.kr/index/main.do#reload'],
+  ['map', '캠퍼스맵', '⌖', '캠퍼스 건물·시설 위치 찾기'],
   ['sponsor', '후원의집', '♡', '학교 후원의집 정보 확인'],
-  ['news', '군산대 신문', '▥', '교내 소식·대학 신문 확인', 'https://press.kunsan.ac.kr/'],
-  ['map', '캠퍼스맵', '⌖', '캠퍼스 건물·시설 위치 찾기']
+  ['news', '군산대 신문', '▥', '교내 소식·대학 신문 확인', 'https://press.kunsan.ac.kr/']
 ].map(([id, name, icon, summary, link]) => ({
   id, name, icon, summary, link,
   body: name + ' 서비스 화면입니다. 실제 서비스와 연동되지 않습니다.'

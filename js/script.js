@@ -35,7 +35,7 @@ modal.addEventListener('close', () => {
 });
 
 /* ---------- 서비스 목록 ---------- */
-const PREF = 'ksnu-service-preferences-v1', ORDER = 'ksnu-service-order-v1', FAV = 'ksnu-demo-favorites-v1';
+const PREF = 'ksnu-service-preferences-v1', ORDER = 'ksnu-service-order-v2', FAV = 'ksnu-demo-favorites-v1';
 const byId = id => services.find(s => s.id === id);
 let prefs = store.get(PREF, {}), order = arr(store.get(ORDER, []));
 if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) prefs = {};
