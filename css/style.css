@@ -94,6 +94,9 @@ main > * { flex: none; }
 #settings-open, .more-link { padding: .25rem .6rem; border: 0; border-radius: .5rem; font-size: .75rem; font-weight: 700; color: var(--brand); }
 #settings-open { background: var(--sky); }
 .more-link { background: none; padding-right: 0; white-space: nowrap; }
+.more-link::after { content: '\00a0\2192'; }
+.more-link.is-back::before { content: '\2190\00a0'; }
+.more-link.is-back::after { content: none; }
 #services { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; cursor: grab; }
 #services::-webkit-scrollbar { display: none; }
 #services.dragging { scroll-snap-type: none; cursor: grabbing; }
