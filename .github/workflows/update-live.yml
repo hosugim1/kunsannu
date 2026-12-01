@@ -1,7 +1,7 @@
 name: 공지·신문·학사일정 갱신
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths: ['scripts/update-live.js', '.github/workflows/update-live.yml']
