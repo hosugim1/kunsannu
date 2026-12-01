@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .screens { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .screens::-webkit-scrollbar { display: none; }
 main, .my-page { flex: 0 0 100%; min-width: 0; min-height: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-main { display: flex; flex-direction: column; padding: .4rem .5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } /* 홈 화면은 위아래로 넘겨 본다 */
+main { display: flex; flex-direction: column; padding: .4rem .5rem; overflow-y: auto; overscroll-behavior-y: contain; overscroll-behavior-x: auto; scrollbar-width: none; } /* 홈 화면은 위아래로 넘겨 보고, 좌우 스와이프는 MY 화면으로 넘어가게 둔다 */
 main::-webkit-scrollbar { display: none; }
 main > * { flex: none; }
 .my-page { display: flex; flex-direction: column; gap: .6rem; padding: .8rem .75rem; overflow-y: auto; }
