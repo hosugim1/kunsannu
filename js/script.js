@@ -177,7 +177,7 @@ function renderMeal() {
   if (main) blocks.push([venue.sub, main]);
   if (ex) blocks.push([venue.extra.names[slot], ex]);
   const [tag, menu] = blocks[0] || [venue.sub, NONE], exBox = $('#meal-extra');
-  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${venue.name}${tag ? ' ' + tag : ''} · ${SLOT[slot]}`;
+  $('#meal-label').textContent = `${now.date.slice(5).replace('-', '/')} · ${tag || venue.name} · ${SLOT[slot]}`;
   $('#meal-main').textContent = menu[0];
   $('#meal-side').textContent = menu[1];
   exBox.hidden = blocks.length < 2;
