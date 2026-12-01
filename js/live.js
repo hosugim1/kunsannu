@@ -54,7 +54,7 @@
         const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
           .formatToParts(new Date(data.fetchedAt)).map(x => [x.type, x.value]));
         const at = `${t.month}.${t.day} ${t.hour}:${t.minute}`; // 예: 11.30 23:00
-        state[name] = { items: data.items, label: isApi ? `실시간 · ${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
+        state[name] = { items: data.items, label: isApi ? `${clock(data.fetchedAt)} 기준` : `${at} 기준`, live: true };
         return;
       } catch { /* 다음 경로 */ }
     }
