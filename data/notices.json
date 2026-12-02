@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "[대학일자리플러스센터] 겨울방학 비대면 특강 프로그램 수요조사",
+   "dept": "대학일자리플...",
+   "date": "2026-12-02",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390564"
+  },
+  {
    "title": "[농생명바이오·생태 특성화 분야] 생명과학과 오픈랩 신청 안내(12/9)",
    "dept": "생명과학과",
    "date": "2026-12-01",
@@ -41,13 +47,7 @@
    "dept": "학술정보지원...",
    "date": "2026-11-30",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390392"
-  },
-  {
-   "title": "[미래교육과] 「상상대로 MD·MCD」 2026학년도 2학기 이수 경험 기반 모듈형 교육과정(MD·MCD) 개선 아이디어 공모전 결과 안내",
-   "dept": "미래교육과",
-   "date": "2026-11-30",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390381"
   }
  ],
- "fetchedAt": "2026-12-01T13:53:40.329Z"
+ "fetchedAt": "2026-12-02T12:00:39.386Z"
 }
