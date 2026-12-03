@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "title": "[미래교육과] 「배운대로 MD·MCD」 2026학년도 2학기 모듈형 교육과정(MD,MCD) 학습성과 콘텐츠 공모전 결과안",
+   "dept": "미래교육과",
+   "date": "2026-12-03",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390626"
+  },
+  {
+   "title": "2027년 상반기 전북 청년 일경험(5주형) 참여자 모집",
+   "dept": "취업지원실",
+   "date": "2026-12-03",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390597"
+  },
+  {
    "title": "[대학일자리플러스센터] 겨울방학 비대면 특강 프로그램 수요조사",
    "dept": "대학일자리플...",
    "date": "2026-12-02",
@@ -35,19 +47,7 @@
    "dept": "공학교육혁신...",
    "date": "2026-12-01",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390410"
-  },
-  {
-   "title": "2027학년도 학생생활관 관생선발 및 입사신청 안내(2027학년도 1학기 복학예정자 포함)(재학생,신입생,대학원생,편입생)",
-   "dept": "학생생활관",
-   "date": "2026-11-30",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390395"
-  },
-  {
-   "title": "[도서관] 2026학년도 2학기 기말고사기간 황룡도서관 연장운영 안내",
-   "dept": "학술정보지원...",
-   "date": "2026-11-30",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390392"
   }
  ],
- "fetchedAt": "2026-12-02T12:00:39.386Z"
+ "fetchedAt": "2026-12-03T14:58:44.042Z"
 }
