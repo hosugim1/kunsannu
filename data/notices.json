@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "2026학년도 겨울학기 단기과정(TOEIC 등) 모집 안내",
+   "dept": "국제교류교육...",
+   "date": "2026-12-04",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390671"
+  },
+  {
    "title": "[미래교육과] 「배운대로 MD·MCD」 2026학년도 2학기 모듈형 교육과정(MD,MCD) 학습성과 콘텐츠 공모전 결과안",
    "dept": "미래교육과",
    "date": "2026-12-03",
@@ -41,13 +47,7 @@
    "dept": "총무과",
    "date": "2026-12-01",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390413"
-  },
-  {
-   "title": "[국립목포대학교] 「2026년 국립대학 육성사업」 Generative Physical AI Workshop(인터랙티브 AI 반려식물 제작과정) 참가모집",
-   "dept": "공학교육혁신...",
-   "date": "2026-12-01",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390410"
   }
  ],
- "fetchedAt": "2026-12-03T14:58:44.042Z"
+ "fetchedAt": "2026-12-04T08:44:24.930Z"
 }
