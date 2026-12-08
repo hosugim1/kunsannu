@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "[통학버스-심야버스] 2026학년도 2학기 기말고사 기간 심야 버스 운행 안내",
+   "dept": "학생지원과",
+   "date": "2026-12-08",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390772"
+  },
+  {
    "title": "[미래교육과] 2026학년도 모듈형 교육과정(MD,MCD) 홍보 콘텐츠 제작 공모전 심사 결과 안내",
    "dept": "미래교육과",
    "date": "2026-12-07",
@@ -41,13 +47,7 @@
    "dept": "미래교육과",
    "date": "2026-12-01",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390440"
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 2학기 공개사례발표회 안내",
-   "dept": "학생상담센터",
-   "date": "2026-12-01",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390421"
   }
  ],
- "fetchedAt": "2026-12-08T00:49:14.548Z"
+ "fetchedAt": "2026-12-08T11:21:14.609Z"
 }
