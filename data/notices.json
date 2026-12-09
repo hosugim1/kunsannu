@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "[미술관] <굿즈나왔습니다> 전시 개최 안내",
+   "dept": "미술관",
+   "date": "2026-12-09",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390846"
+  },
+  {
    "title": "[통학버스-심야버스] 2026학년도 2학기 기말고사 기간 심야 버스 운행 안내",
    "dept": "학생지원과",
    "date": "2026-12-08",
@@ -41,13 +47,7 @@
    "dept": "생명과학과",
    "date": "2026-12-01",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390465"
-  },
-  {
-   "title": "[교양교육지원센터] 교양 학습성과 경진대회 재안내",
-   "dept": "미래교육과",
-   "date": "2026-12-01",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390440"
   }
  ],
- "fetchedAt": "2026-12-09T07:02:38.900Z"
+ "fetchedAt": "2026-12-09T22:17:11.853Z"
 }
