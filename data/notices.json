@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "[앵커사업단] 대학에서 만나는 성인학습자 세미나 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-11",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390939"
+  },
+  {
    "title": "[농생명 바이오·생태 융합 인재양성] 전문가 초청 특강 신청 안내(12/17)",
    "dept": "생명과학과",
    "date": "2026-12-10",
@@ -41,13 +47,7 @@
    "dept": "미술관",
    "date": "2026-12-09",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390846"
-  },
-  {
-   "title": "[통학버스-심야버스] 2026학년도 2학기 기말고사 기간 심야 버스 운행 안내",
-   "dept": "학생지원과",
-   "date": "2026-12-08",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390772"
   }
  ],
- "fetchedAt": "2026-12-11T03:46:40.567Z"
+ "fetchedAt": "2026-12-11T20:10:56.515Z"
 }
