@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "title": "건전한 학술생태계 구축을 위한 캠페인 홍보 및 교육자료 안내",
+   "dept": "연구지원부",
+   "date": "2026-12-14",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390998"
+  },
+  {
+   "title": "[앵커사업단] 미래 모빌리티 AX 드론 제작·실습 프로그램 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-14",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390984"
+  },
+  {
+   "title": "2026학년도 대학만족도 조사 경품 당첨 안내",
+   "dept": "디지털성과관...",
+   "date": "2026-12-14",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390983"
+  },
+  {
+   "title": "2026학년도 국립대학육성사업 대학원생 글로벌 학술역량 강화 지원 사업(재안내)",
+   "dept": "기획조정과",
+   "date": "2026-12-14",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390981"
+  },
+  {
    "title": "[앵커사업단] 대학에서 만나는 성인학습자 세미나 참여자 모집",
    "dept": "앵커사업단",
    "date": "2026-12-11",
@@ -23,31 +47,7 @@
    "dept": "학생상담센터",
    "date": "2026-12-10",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390879"
-  },
-  {
-   "title": "[학생상담센터] 기말고사 응원 글귀 및 상담신청 안내",
-   "dept": "학생상담센터",
-   "date": "2026-12-10",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390876"
-  },
-  {
-   "title": "E-SynC! 동계 전기안전 미리캠퍼스 참여자 모집",
-   "dept": "취업지원실",
-   "date": "2026-12-10",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390868"
-  },
-  {
-   "title": "해커스 NCS 필기 문제풀이 특강(비대면) 참여자 모집",
-   "dept": "취업지원실",
-   "date": "2026-12-10",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390852"
-  },
-  {
-   "title": "[미술관] <굿즈나왔습니다> 전시 개최 안내",
-   "dept": "미술관",
-   "date": "2026-12-09",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1390846"
   }
  ],
- "fetchedAt": "2026-12-13T16:06:04.014Z"
+ "fetchedAt": "2026-12-14T06:21:39.036Z"
 }
