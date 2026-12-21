@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "title": "[앵커사업단] 입사지원서 완성캠프 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-21",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391280"
+  },
+  {
+   "title": "[앵커사업단] 산업협업센터(ICC) 시제품 제작 설계 지원 참여학생 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-21",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391267"
+  },
+  {
+   "title": "[앵커사업단] AI-POT 2급 자격과정 수강자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-21",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391245"
+  },
+  {
    "title": "[농생명 바이오·생태 특성화 분야] 그린바이오 분야 첨단 연구장비(GC·LC) 교육 및 실습 신청 안내(1/5)",
    "dept": "생명과학과",
    "date": "2026-12-18",
@@ -29,25 +47,7 @@
    "dept": "대학일자리플...",
    "date": "2026-12-16",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391122"
-  },
-  {
-   "title": "[통학버스,셔틀버스] 2026학년도 2학기 운행 종료 알림",
-   "dept": "학생지원과",
-   "date": "2026-12-16",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391114"
-  },
-  {
-   "title": "국립군산대 생활관 3차 임대형 민자사업(BTL) PQ서류 질의 답변 게재",
-   "dept": "시설과",
-   "date": "2026-12-15",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391089"
-  },
-  {
-   "title": "정밀가공 장비 운영인력 양성과정 교육생 모집",
-   "dept": "앵커사업단",
-   "date": "2026-12-14",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391029"
   }
  ],
- "fetchedAt": "2026-12-21T01:03:46.994Z"
+ "fetchedAt": "2026-12-21T07:06:17.644Z"
 }
