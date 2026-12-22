@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "KSNU 홍보 영상 공모전 개최",
+   "dept": "대외협력본부",
+   "date": "2026-12-22",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391357"
+  },
+  {
    "title": "[정보전산원] 2026학년도 정보시스템 이용자 만족도 조사",
    "dept": "정보전산원",
    "date": "2026-12-22",
@@ -41,13 +47,7 @@
    "dept": "사회공헌센터",
    "date": "2026-12-17",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391165"
-  },
-  {
-   "title": "(미래교육과)2026학년도 KUNSAN-in 전공 진로 탐색 성장스토리 공모전 심사 결과 안내",
-   "dept": "미래교육과",
-   "date": "2026-12-16",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391137"
   }
  ],
- "fetchedAt": "2026-12-22T03:57:19.077Z"
+ "fetchedAt": "2026-12-22T11:18:43.617Z"
 }
