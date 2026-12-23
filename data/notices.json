@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "title": "「한국사로 완성하는 동계방학」 참여자 모집",
+   "dept": "대학일자리플...",
+   "date": "2026-12-23",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391385"
+  },
+  {
+   "title": "[앵커사업단] 「CATIA V5 Surface Design 설계 교육」 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-23",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391379"
+  },
+  {
    "title": "KSNU 홍보 영상 공모전 개최",
    "dept": "대외협력본부",
    "date": "2026-12-22",
@@ -35,19 +47,7 @@
    "dept": "생명과학과",
    "date": "2026-12-18",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391207"
-  },
-  {
-   "title": "2026 겨울방학 취업지원 비대면 특강",
-   "dept": "대학일자리플...",
-   "date": "2026-12-18",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391186"
-  },
-  {
-   "title": "2026년도 대학생 청소년 AI 교육지원사업 동계방학 참여자 추가 모집",
-   "dept": "사회공헌센터",
-   "date": "2026-12-17",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391165"
   }
  ],
- "fetchedAt": "2026-12-22T22:55:28.853Z"
+ "fetchedAt": "2026-12-23T03:14:59.864Z"
 }
