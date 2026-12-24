@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "title": "「이차전지 성능평가사 2급 자격과정」 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-24",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391435"
+  },
+  {
    "title": "김강주 총장 JTV전주방송 클릭 이 사람 방송분",
    "dept": "대외협력본부",
    "date": "2026-12-23",
@@ -41,13 +47,7 @@
    "dept": "앵커사업단",
    "date": "2026-12-21",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391267"
-  },
-  {
-   "title": "[앵커사업단] AI-POT 2급 자격과정 수강자 모집",
-   "dept": "앵커사업단",
-   "date": "2026-12-21",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391245"
   }
  ],
- "fetchedAt": "2026-12-23T22:06:51.341Z"
+ "fetchedAt": "2026-12-24T02:27:21.338Z"
 }
