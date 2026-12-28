@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "title": "[인권센터] 인권소식지 Vol.4 발간(인권센터 규정 개정)",
+   "dept": "인권센터",
+   "date": "2026-12-28",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391600"
+  },
+  {
+   "title": "현직자 멘토링 비대면 특강(zoom) 참여 신청",
+   "dept": "대학일자리플...",
+   "date": "2026-12-28",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391587"
+  },
+  {
    "title": "「동계방학 공기업·공기업 NCS 필기시험 집중교육」 참여자 모집",
    "dept": "대학일자리플...",
    "date": "2026-12-24",
@@ -35,19 +47,7 @@
    "dept": "대외협력본부",
    "date": "2026-12-22",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391357"
-  },
-  {
-   "title": "[정보전산원] 2026학년도 정보시스템 이용자 만족도 조사",
-   "dept": "정보전산원",
-   "date": "2026-12-22",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391323"
-  },
-  {
-   "title": "[앵커사업단] 입사지원서 완성캠프 참여자 모집",
-   "dept": "앵커사업단",
-   "date": "2026-12-21",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391280"
   }
  ],
- "fetchedAt": "2026-12-28T03:24:25.309Z"
+ "fetchedAt": "2026-12-28T12:17:17.975Z"
 }
