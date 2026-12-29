@@ -1,6 +1,24 @@
 {
  "items": [
   {
+   "title": "[앵커사업단] 「SOLIDWORKS CSWP 설계 교육」 참여자 모집",
+   "dept": "앵커사업단",
+   "date": "2026-12-29",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391644"
+  },
+  {
+   "title": "[JST공유대학] 2027 1학기 JST 공유대학·공유대학원 신입생 모집 및 설명회 개최",
+   "dept": "앵커사업단",
+   "date": "2026-12-29",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391635"
+  },
+  {
+   "title": "종합청렴도 평가 결과 공개",
+   "dept": "감사실",
+   "date": "2026-12-29",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391629"
+  },
+  {
    "title": "[인권센터] 인권소식지 Vol.4 발간(인권센터 규정 개정)",
    "dept": "인권센터",
    "date": "2026-12-28",
@@ -29,25 +47,7 @@
    "dept": "대외협력본부",
    "date": "2026-12-23",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391415"
-  },
-  {
-   "title": "「한국사로 완성하는 동계방학」 참여자 모집",
-   "dept": "대학일자리플...",
-   "date": "2026-12-23",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391385"
-  },
-  {
-   "title": "[앵커사업단] 「CATIA V5 Surface Design 설계 교육」 참여자 모집",
-   "dept": "앵커사업단",
-   "date": "2026-12-23",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391379"
-  },
-  {
-   "title": "KSNU 홍보 영상 공모전 개최",
-   "dept": "대외협력본부",
-   "date": "2026-12-22",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391357"
   }
  ],
- "fetchedAt": "2026-12-28T22:34:22.588Z"
+ "fetchedAt": "2026-12-29T04:22:53.204Z"
 }
