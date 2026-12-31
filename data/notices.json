@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "title": "[미래교육과] 현직전문가와 비대면 상담 [2026학년도 「전공톡 진로톡」 동계 비대면 상담] 참여 신청",
+   "dept": "미래교육과",
+   "date": "2026-12-31",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391764"
+  },
+  {
+   "title": "[재맞고] 워리스톤&반지 만들기(힐링프로그램) 참여자 모집",
+   "dept": "대학일자리플...",
+   "date": "2026-12-31",
+   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391737"
+  },
+  {
    "title": "취업을 위한 실전 면접 「2027 Blue Job Matching Day」 참가자 모집",
    "dept": "앵커사업단",
    "date": "2026-12-30",
@@ -35,19 +47,7 @@
    "dept": "대학일자리플...",
    "date": "2026-12-28",
    "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391587"
-  },
-  {
-   "title": "「동계방학 공기업·공기업 NCS 필기시험 집중교육」 참여자 모집",
-   "dept": "대학일자리플...",
-   "date": "2026-12-24",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391441"
-  },
-  {
-   "title": "「이차전지 성능평가사 2급 자격과정」 참여자 모집",
-   "dept": "앵커사업단",
-   "date": "2026-12-24",
-   "link": "https://www.kunsan.ac.kr/board/view.kunsan?boardId=BBS_0000008&menuCd=DOM_000000105001001000&orderBy=REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=1391435"
   }
  ],
- "fetchedAt": "2026-12-31T02:58:30.472Z"
+ "fetchedAt": "2026-12-31T10:30:38.125Z"
 }
